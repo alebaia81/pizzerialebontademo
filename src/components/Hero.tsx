@@ -98,12 +98,12 @@ export const Hero: React.FC = () => {
             </p>
 
             {/* Primary & Secondary Buttons */}
-            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center lg:items-stretch xl:items-center gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
               <a
                 href={BUSINESS_INFO.whatsappLinks.tableReservation}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-brand-tomato hover:bg-brand-tomato-dark text-white font-bold text-base shadow-warm transition-all"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap px-5 py-3.5 rounded-2xl bg-brand-tomato hover:bg-brand-tomato-dark text-white font-bold text-sm sm:text-base shadow-warm transition-all"
                 aria-label="Prenota un tavolo o ordina da asporto su WhatsApp al numero +39 348 3842953"
               >
                 <MessageCircle className="w-5 h-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
@@ -112,7 +112,7 @@ export const Hero: React.FC = () => {
 
               <a
                 href="#menu"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-brand-surface hover:bg-brand-olive-light text-brand-olive border-2 border-brand-olive font-bold text-base transition-all"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap px-5 py-3.5 rounded-2xl bg-brand-surface hover:bg-brand-olive-light text-brand-olive border-2 border-brand-olive font-bold text-sm sm:text-base transition-all"
               >
                 <BookOpen className="w-5 h-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <span>Sfoglia il Menù (68 Voci)</span>

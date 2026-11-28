@@ -80,7 +80,7 @@ export const Navbar: React.FC = () => {
           {/* Brand Logo */}
           <a
             href="#"
-            className="group flex items-center gap-3 rounded-xl p-1 -ml-1 focus:outline-none"
+            className="group flex items-center gap-3 rounded-xl p-1 -ml-1 focus:outline-none shrink-0"
             aria-label="Bar Pizzeria Le Bontà - Torna all'inizio della pagina"
           >
             <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-brand-crust bg-brand-cream flex items-center justify-center shrink-0 shadow-sm group-hover:border-brand-tomato transition-colors">
@@ -96,7 +96,7 @@ export const Navbar: React.FC = () => {
               </picture>
             </div>
 
-            <div className="flex flex-col">
+            <div className="flex flex-col whitespace-nowrap">
               <span className="text-[11px] uppercase tracking-widest font-semibold text-brand-crust-dark">
                 Bar • Pizzeria • Forno a Legna
               </span>
@@ -112,7 +112,7 @@ export const Navbar: React.FC = () => {
               <a
                 key={link.href}
                 href={link.href}
-                className="px-3.5 py-2 rounded-lg text-sm lg:text-base font-medium text-brand-charcoal hover:text-brand-olive hover:bg-brand-olive-light/70 transition-colors"
+                className="whitespace-nowrap px-3 lg:px-3.5 py-2 rounded-lg text-sm lg:text-base font-medium text-brand-charcoal hover:text-brand-olive hover:bg-brand-olive-light/70 transition-colors"
               >
                 {link.label}
               </a>
@@ -120,13 +120,13 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Desktop CTA */}
-          <div className="hidden md:flex items-center gap-2.5">
+          <div className="hidden md:flex items-center gap-2.5 shrink-0">
             <a
               href={BUSINESS_INFO.contacts.landlineHref}
-              className="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-brand-crust/40 text-sm font-semibold text-brand-charcoal hover:bg-brand-crust-light transition-colors"
+              className="hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2.5 rounded-xl border border-brand-crust/40 text-sm font-semibold text-brand-charcoal hover:bg-brand-crust-light transition-colors"
               aria-label={`Chiama il numero fisso ${BUSINESS_INFO.contacts.landlineDisplay}`}
             >
-              <Phone className="w-4 h-4 text-brand-olive" strokeWidth={1.75} aria-hidden="true" />
+              <Phone className="w-4 h-4 text-brand-olive shrink-0" strokeWidth={1.75} aria-hidden="true" />
               <span>{BUSINESS_INFO.contacts.landlineDisplay}</span>
             </a>
 
@@ -134,7 +134,7 @@ export const Navbar: React.FC = () => {
               href={BUSINESS_INFO.whatsappLinks.tableReservation}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 lg:px-5 py-2.5 rounded-xl bg-brand-tomato hover:bg-brand-tomato-dark text-white font-semibold text-sm lg:text-base shadow-sm transition-all"
+              className="inline-flex items-center gap-2 whitespace-nowrap px-4 lg:px-5 py-2.5 rounded-xl bg-brand-tomato hover:bg-brand-tomato-dark text-white font-semibold text-sm lg:text-base shadow-sm transition-all"
               aria-label="Prenota un tavolo su WhatsApp (si apre in una nuova finestra)"
             >
               <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
