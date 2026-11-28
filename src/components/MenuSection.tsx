@@ -348,15 +348,18 @@ export const MenuSection: React.FC = () => {
             </div>
           )}
 
-          {/* Category Filter Tabs */}
+          {/* Category Filter Tabs: Horizontal scrollable strip on mobile/tablet, wrapped on desktop */}
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-muted mb-2">
-              Filtra per Categoria:
-            </p>
+            <div className="flex items-center justify-between mb-2">
+              <p className="text-xs font-bold uppercase tracking-wider text-brand-muted">
+                Filtra per Categoria:
+              </p>
+              <span className="text-[11px] text-brand-muted lg:hidden">Scorri →</span>
+            </div>
             <div
               role="group"
               aria-label="Filtra il menù per categoria"
-              className="flex flex-wrap gap-2"
+              className="flex overflow-x-auto no-scrollbar whitespace-nowrap gap-2 pb-1 -mx-1 px-1 lg:flex-wrap lg:overflow-visible"
             >
               {MENU_CATEGORIES.map((cat) => {
                 const isActive = selectedCategory === cat.id;
@@ -367,7 +370,7 @@ export const MenuSection: React.FC = () => {
                     type="button"
                     onClick={() => setSelectedCategory(cat.id)}
                     aria-pressed={isActive}
-                    className={`px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all inline-flex items-center gap-1.5 ${
+                    className={`shrink-0 whitespace-nowrap min-h-[44px] px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all inline-flex items-center gap-1.5 ${
                       isActive
                         ? 'bg-brand-olive text-white shadow-sm'
                         : isMetro
@@ -377,7 +380,7 @@ export const MenuSection: React.FC = () => {
                   >
                     {isMetro && (
                       <Ruler
-                        className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-brand-tomato'}`}
+                        className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-white' : 'text-brand-tomato'}`}
                         strokeWidth={1.75}
                         aria-hidden="true"
                       />
@@ -389,9 +392,9 @@ export const MenuSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Dietary / Characteristic Sub-filters */}
-          <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-brand-crust/15">
-            <span className="text-xs font-semibold text-brand-muted mr-1">Filtri rapidi:</span>
+          {/* Dietary / Characteristic Sub-filters: Horizontal scrollable strip on mobile */}
+          <div className="flex items-center overflow-x-auto no-scrollbar whitespace-nowrap gap-2 pt-2 border-t border-brand-crust/15 -mx-1 px-1 lg:flex-wrap lg:overflow-visible">
+            <span className="text-xs font-semibold text-brand-muted mr-1 shrink-0">Filtri rapidi:</span>
             {(
               [
                 { id: 'all', label: 'Tutte le caratteristiche' },
@@ -409,7 +412,7 @@ export const MenuSection: React.FC = () => {
                   type="button"
                   onClick={() => setBadgeFilter(pill.id)}
                   aria-pressed={active}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                  className={`shrink-0 whitespace-nowrap min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                     active
                       ? 'bg-brand-crust text-white'
                       : 'bg-brand-surface text-brand-charcoal border border-brand-crust/20 hover:bg-brand-crust-light'

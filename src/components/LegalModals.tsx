@@ -51,11 +51,11 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
 
   return (
     <>
-      {/* Minimalist GDPR Technical Cookie Notice Banner */}
+      {/* Minimalist GDPR Technical Cookie Notice Banner (positioned above mobile bottom bar on < md) */}
       {showBanner && (
         <aside
           aria-label="Informativa breve sui cookie tecnici"
-          className="fixed bottom-4 left-4 right-4 z-40 max-w-4xl mx-auto rounded-2xl bg-brand-charcoal text-brand-cream p-4 sm:p-5 shadow-warm-lg border border-brand-crust/40"
+          className="fixed bottom-20 md:bottom-4 left-3 right-3 sm:left-4 sm:right-4 z-40 max-w-4xl mx-auto rounded-2xl bg-brand-charcoal text-brand-cream p-4 sm:p-5 shadow-warm-lg border border-brand-crust/40"
         >
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="space-y-1 text-xs sm:text-sm">

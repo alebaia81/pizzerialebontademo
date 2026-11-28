@@ -128,18 +128,18 @@ export const ReviewsCarousel: React.FC = () => {
                 </p>
               </div>
 
-              {/* Controls: Prev / Dots / Next */}
-              <div className="flex items-center gap-3 self-end sm:self-auto">
+              {/* Controls: Prev / Dots / Next (44x44px minimum WCAG 2.2 touch targets) */}
+              <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={goPrev}
-                  className="p-2.5 rounded-xl border border-brand-crust/30 bg-brand-cream hover:bg-brand-olive hover:text-white text-brand-charcoal transition-colors"
+                  className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-2.5 rounded-xl border border-brand-crust/30 bg-brand-cream hover:bg-brand-olive hover:text-white text-brand-charcoal transition-colors"
                   aria-label="Recensione precedente"
                 >
                   <ChevronLeft className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
                 </button>
 
-                <div className="flex items-center gap-2" role="tablist" aria-label="Seleziona recensione">
+                <div className="flex items-center gap-1" role="tablist" aria-label="Seleziona recensione">
                   {VERIFIED_REVIEWS.map((rev, idx) => {
                     const isSelected = idx === activeIndex;
                     return (
@@ -150,12 +150,16 @@ export const ReviewsCarousel: React.FC = () => {
                         aria-selected={isSelected}
                         aria-label={`Vai alla recensione ${idx + 1} di ${rev.author}`}
                         onClick={() => setActiveIndex(idx)}
-                        className={`h-3 rounded-full transition-all ${
-                          isSelected
-                            ? 'w-8 bg-brand-tomato'
-                            : 'w-3 bg-brand-crust/35 hover:bg-brand-crust'
-                        }`}
-                      />
+                        className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-2"
+                      >
+                        <span
+                          className={`block h-3 rounded-full transition-all ${
+                            isSelected
+                              ? 'w-8 bg-brand-tomato'
+                              : 'w-3 bg-brand-crust/35 hover:bg-brand-crust'
+                          }`}
+                        />
+                      </button>
                     );
                   })}
                 </div>
@@ -163,7 +167,7 @@ export const ReviewsCarousel: React.FC = () => {
                 <button
                   type="button"
                   onClick={goNext}
-                  className="p-2.5 rounded-xl border border-brand-crust/30 bg-brand-cream hover:bg-brand-olive hover:text-white text-brand-charcoal transition-colors"
+                  className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-2.5 rounded-xl border border-brand-crust/30 bg-brand-cream hover:bg-brand-olive hover:text-white text-brand-charcoal transition-colors"
                   aria-label="Recensione successiva"
                 >
                   <ChevronRight className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />

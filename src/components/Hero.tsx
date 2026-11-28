@@ -59,18 +59,18 @@ export const Hero: React.FC = () => {
         className="pointer-events-none absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-brand-olive/10 blur-3xl"
       />
 
-      {/* Upper Hero Area: Asymmetric 42% Text (Left) / 58% Large Visual Collage (Right) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-20 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-14 items-center">
-          {/* Left Column (5 cols ~ 42-45%): Compact, balanced editorial typography & CTAs */}
-          <div className="lg:col-span-5 space-y-6">
+      {/* Upper Hero Area: 1 col on mobile/tablet, 42% Text / 58% Large Visual Collage on desktop (lg:) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:pt-10 sm:pb-14 lg:pt-14 lg:pb-20 relative">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 xl:gap-14 items-center">
+          {/* Left Column (5 cols on desktop): Typography & CTAs */}
+          <div className="lg:col-span-5 space-y-5 sm:space-y-6">
             {/* Local Pill & Hours */}
-            <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-surface border border-brand-crust/30 shadow-sm text-xs sm:text-sm font-medium text-brand-olive">
+            <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 px-3 sm:px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-brand-surface border border-brand-crust/30 shadow-sm text-xs sm:text-sm font-medium text-brand-olive max-w-full">
               <span className="inline-flex items-center gap-1.5 font-semibold text-brand-tomato">
                 <MapPin className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 Caorso (PC) • Via Roma 10/B
               </span>
-              <span aria-hidden="true" className="text-brand-crust/40">|</span>
+              <span aria-hidden="true" className="hidden sm:inline text-brand-crust/40">|</span>
               <span className="inline-flex items-center gap-1 text-brand-charcoal">
                 <Clock className="w-3.5 h-3.5 text-brand-olive shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 {BUSINESS_INFO.hours.lunch} e {BUSINESS_INFO.hours.dinner}
@@ -80,7 +80,7 @@ export const Hero: React.FC = () => {
             {/* Main Headline */}
             <h1
               id="hero-heading"
-              className="font-serif font-bold text-4xl sm:text-5xl xl:text-[3.4rem] text-brand-olive tracking-tight leading-[1.1]"
+              className="font-serif font-bold text-3xl sm:text-5xl xl:text-[3.4rem] text-brand-olive tracking-tight leading-[1.12] sm:leading-[1.1]"
             >
               Pizza sottile e croccante cotta a forno a legna, impasti speciali e Pizza al Metro.
             </h1>
@@ -97,13 +97,13 @@ export const Hero: React.FC = () => {
               senza sovrapprezzo.
             </p>
 
-            {/* Primary & Secondary Buttons */}
+            {/* Primary & Secondary Buttons: w-full on mobile, side-by-side single line on sm+ */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
               <a
                 href={BUSINESS_INFO.whatsappLinks.tableReservation}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap px-5 py-3.5 rounded-2xl bg-brand-tomato hover:bg-brand-tomato-dark text-white font-bold text-sm sm:text-base shadow-warm transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 whitespace-nowrap min-h-[48px] px-5 py-3.5 rounded-2xl bg-brand-tomato hover:bg-brand-tomato-dark text-white font-bold text-sm sm:text-base shadow-warm transition-all"
                 aria-label="Prenota un tavolo o ordina da asporto su WhatsApp al numero +39 348 3842953"
               >
                 <MessageCircle className="w-5 h-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
@@ -112,7 +112,7 @@ export const Hero: React.FC = () => {
 
               <a
                 href="#menu"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap px-5 py-3.5 rounded-2xl bg-brand-surface hover:bg-brand-olive-light text-brand-olive border-2 border-brand-olive font-bold text-sm sm:text-base transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 whitespace-nowrap min-h-[48px] px-5 py-3.5 rounded-2xl bg-brand-surface hover:bg-brand-olive-light text-brand-olive border-2 border-brand-olive font-bold text-sm sm:text-base transition-all"
               >
                 <BookOpen className="w-5 h-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <span>Sfoglia il Menù (68 Voci)</span>
@@ -120,7 +120,7 @@ export const Hero: React.FC = () => {
             </div>
 
             {/* Compact Editorial Promo Callout */}
-            <div className="p-4 rounded-2xl bg-brand-crust-light/90 border border-brand-crust/30 flex items-center justify-between gap-3">
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-brand-crust-light/90 border border-brand-crust/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-start gap-3">
                 <div className="w-9 h-9 rounded-xl bg-brand-olive/10 border border-brand-olive/25 text-brand-olive flex items-center justify-center shrink-0 mt-0.5">
                   <Ticket className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -136,18 +136,18 @@ export const Hero: React.FC = () => {
                 href={BUSINESS_INFO.whatsappLinks.takeawayOrder}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs sm:text-sm font-bold text-brand-tomato hover:text-brand-tomato-dark underline underline-offset-4 shrink-0"
+                className="text-xs sm:text-sm font-bold text-brand-tomato hover:text-brand-tomato-dark underline underline-offset-4 shrink-0 self-end sm:self-center"
               >
                 Asporto →
               </a>
             </div>
           </div>
 
-          {/* Right Column (7 cols ~ 58%): Imposing Staggered Dual-Image Collage (Zero Overlays) */}
-          <div className="lg:col-span-7">
-            <div className="relative w-full lg:min-h-[580px] xl:min-h-[620px] flex flex-col justify-between gap-6 lg:gap-0">
-              {/* Top-Left Photo (La Tradizione): Large Wood-Fired Oven & Counter */}
-              <div className="w-full lg:w-[80%] h-[280px] sm:h-[360px] lg:h-[400px] xl:h-[420px] rounded-3xl overflow-hidden border-4 border-brand-surface shadow-warm-lg bg-brand-olive transition-transform duration-500 hover:scale-[1.01]">
+          {/* Right Column (7 cols on desktop): Dual-Image Collage safe from horizontal overflow on 360px/375px */}
+          <div className="lg:col-span-7 w-full overflow-hidden">
+            <div className="relative w-full lg:min-h-[580px] xl:min-h-[620px] flex flex-col justify-between">
+              {/* Top-Left Photo (La Tradizione): Wood-Fired Oven & Counter */}
+              <div className="w-[92%] sm:w-[84%] lg:w-[80%] h-[220px] sm:h-[320px] lg:h-[400px] xl:h-[420px] rounded-2xl sm:rounded-3xl overflow-hidden border-4 border-brand-surface shadow-warm-lg bg-brand-olive transition-transform duration-500 lg:hover:scale-[1.01]">
                 <picture className="w-full h-full block">
                   <source srcSet={`${baseUrl}images/forno-locale.avif`} type="image/avif" />
                   <img
@@ -161,8 +161,8 @@ export const Hero: React.FC = () => {
                 </picture>
               </div>
 
-              {/* Bottom-Right Staggered Photo (Il Prodotto): Close-up Pizza al Metro on Rustic Table */}
-              <div className="w-full lg:w-[76%] lg:ml-auto lg:-mt-28 xl:-mt-32 relative z-10 h-[280px] sm:h-[360px] lg:h-[380px] xl:h-[400px] rounded-3xl overflow-hidden border-4 sm:border-[6px] border-brand-cream shadow-2xl bg-brand-crust-dark transition-transform duration-500 hover:-translate-y-1">
+              {/* Bottom-Right Staggered Photo (Il Prodotto): Pizza al Metro on Rustic Table */}
+              <div className="w-[92%] sm:w-[82%] lg:w-[76%] ml-auto -mt-10 sm:-mt-20 lg:-mt-28 xl:-mt-32 relative z-10 h-[220px] sm:h-[320px] lg:h-[380px] xl:h-[400px] rounded-2xl sm:rounded-3xl overflow-hidden border-4 sm:border-[6px] border-brand-cream shadow-2xl bg-brand-crust-dark transition-transform duration-500 lg:hover:-translate-y-1">
                 <picture className="w-full h-full block">
                   <source srcSet={`${baseUrl}images/pizza_metro.avif`} type="image/avif" />
                   <img
@@ -179,22 +179,22 @@ export const Hero: React.FC = () => {
         </div>
       </div>
 
-      {/* Integrated Full-Width Strengths Band Below Hero on Slightly Contrasting Warm Background */}
-      <div className="w-full bg-brand-olive-light/70 border-t border-brand-crust/20 py-7 sm:py-8">
+      {/* Integrated Full-Width Strengths Band Below Hero: 1 col mobile, 2 col tablet, 5 col desktop */}
+      <div className="w-full bg-brand-olive-light/70 border-t border-brand-crust/20 py-6 sm:py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="sr-only">Punti di forza della pizzeria:</p>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-5">
             {quickBadges.map((badge) => {
               const IconComponent = badge.icon;
               return (
                 <li
                   key={badge.label}
-                  className="flex items-start gap-3.5 p-4 rounded-2xl bg-brand-surface border border-brand-crust/20 shadow-sm"
+                  className="flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl bg-brand-surface border border-brand-crust/20 shadow-sm"
                 >
                   <div className="w-11 h-11 rounded-xl bg-brand-cream border border-brand-crust/25 text-brand-olive flex items-center justify-center shrink-0">
                     <IconComponent className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
                   </div>
-                  <div className="space-y-0.5">
+                  <div className="space-y-0.5 min-w-0">
                     <p className="text-sm sm:text-base font-bold text-brand-olive leading-snug">
                       {badge.label}
                     </p>
