@@ -90,15 +90,32 @@ export const MenuSection: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             {/* Left / Main Highlight: Pizza al Metro (7 cols) */}
             <div className="lg:col-span-7 flex flex-col justify-between space-y-6 lg:pr-6 lg:border-r border-brand-crust/25">
-              <div className="space-y-3">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-olive text-white text-xs font-bold uppercase tracking-wider">
-                  <Ruler className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                  <span>Specialità da Condividere • Forno a Legna</span>
-                </div>
+              <div className="space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <div className="w-full sm:w-36 h-28 rounded-2xl overflow-hidden border border-brand-crust/35 bg-brand-olive shrink-0 shadow-sm">
+                    <picture className="w-full h-full block">
+                      <source srcSet={`${import.meta.env.BASE_URL}images/pizza_metro.avif`} type="image/avif" />
+                      <img
+                        src={`${import.meta.env.BASE_URL}images/pizza_metro.avif`}
+                        alt="Pizza al Metro Margherita e Farcita cotta nel forno a legna"
+                        width={288}
+                        height={224}
+                        loading="lazy"
+                        className="w-full h-full object-cover"
+                      />
+                    </picture>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-olive text-white text-xs font-bold uppercase tracking-wider">
+                      <Ruler className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                      <span>Specialità da Condividere • Forno a Legna</span>
+                    </div>
 
-                <h3 className="font-serif font-bold text-3xl sm:text-4xl text-brand-olive leading-tight">
-                  Pizza al Metro: il formato maxi per famiglie e compagnie
-                </h3>
+                    <h3 className="font-serif font-bold text-2xl sm:text-3xl lg:text-4xl text-brand-olive leading-tight">
+                      Pizza al Metro: il formato maxi per famiglie e compagnie
+                    </h3>
+                  </div>
+                </div>
 
                 <p className="text-sm sm:text-base text-brand-charcoal/90 leading-relaxed">
                   Sottile, fragrante e cotta su pietra nel forno a legna: scegli la versione{' '}

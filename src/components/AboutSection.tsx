@@ -122,16 +122,16 @@ export const AboutSection: React.FC = () => {
 
           {/* Card 2: Pizza al Metro, Calzoni & Rosticceria */}
           <article className="rounded-3xl bg-brand-surface border border-brand-crust/25 shadow-warm overflow-hidden flex flex-col">
-            <div className="relative h-56 sm:h-64 bg-brand-cream overflow-hidden flex items-center justify-center p-6 border-b border-brand-crust/15">
-              <picture className="w-44 h-44 sm:w-48 sm:h-48 block">
-                <source srcSet={`${baseUrl}images/logo-lebonta.avif`} type="image/avif" />
+            <div className="relative h-56 sm:h-64 bg-brand-olive overflow-hidden">
+              <picture className="w-full h-full block">
+                <source srcSet={`${baseUrl}images/pizza_metro.avif`} type="image/avif" />
                 <img
-                  src={`${baseUrl}images/logo-lebonta.avif`}
-                  alt="Logo ufficiale Bar Pizzeria Le Bontà Caorso - Pizza al Metro, Calzoni e Rosticceria"
-                  width={320}
-                  height={320}
+                  src={`${baseUrl}images/pizza_metro.avif`}
+                  alt="Pizza al Metro cotta nel forno a legna presso Bar Pizzeria Le Bontà Caorso"
+                  width={640}
+                  height={420}
                   loading="lazy"
-                  className="w-full h-full object-contain drop-shadow-md"
+                  className="w-full h-full object-cover"
                 />
               </picture>
               <div className="absolute top-4 left-4">
