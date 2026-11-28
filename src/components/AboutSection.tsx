@@ -14,7 +14,11 @@ import {
 import { SERVICE_HIGHLIGHTS, ServiceHighlight } from '../data/reviewsData';
 import { BUSINESS_INFO } from '../data/menuData';
 
-export const AboutSection: React.FC = () => {
+interface AboutSectionProps {
+  onOpenFullMenu?: () => void;
+}
+
+export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenFullMenu }) => {
   const baseUrl = import.meta.env.BASE_URL;
 
   const renderIcon = (iconName: ServiceHighlight['iconName']) => {
@@ -112,7 +116,13 @@ export const AboutSection: React.FC = () => {
                   54 pizze tra Classiche, Farcite e Sapore di Mare
                 </span>
                 <a
-                  href="#menu"
+                  href="#/menu"
+                  onClick={(e) => {
+                    if (onOpenFullMenu) {
+                      e.preventDefault();
+                      onOpenFullMenu();
+                    }
+                  }}
                   className="font-bold text-brand-olive hover:text-brand-tomato transition-colors"
                 >
                   Scopri tutte le pizze →

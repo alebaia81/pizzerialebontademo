@@ -2,7 +2,17 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, Phone, MessageCircle, Flame } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/menuData';
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  isFullMenuOpen?: boolean;
+  onOpenFullMenu?: () => void;
+  onNavigateHome?: (targetHash?: string) => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({
+  isFullMenuOpen = false,
+  onOpenFullMenu,
+  onNavigateHome,
+}) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Chiude il menu mobile con Escape
@@ -29,11 +39,33 @@ export const Navbar: React.FC = () => {
   }, [isMobileMenuOpen]);
 
   const navLinks = [
-    { href: '#chi-siamo', label: 'Il Forno a Legna' },
-    { href: '#menu', label: 'Menù Pizze' },
-    { href: '#recensioni', label: 'Recensioni' },
-    { href: '#dove-siamo', label: 'Orari e Dove Siamo' },
+    { href: '#chi-siamo', label: 'Il Forno a Legna', isFullMenu: false },
+    { href: '#/menu', label: 'Menù Pizze', isFullMenu: true },
+    { href: '#recensioni', label: 'Recensioni', isFullMenu: false },
+    { href: '#dove-siamo', label: 'Orari e Dove Siamo', isFullMenu: false },
   ];
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    link: { href: string; isFullMenu: boolean }
+  ) => {
+    setIsMobileMenuOpen(false);
+    if (link.isFullMenu && onOpenFullMenu) {
+      e.preventDefault();
+      onOpenFullMenu();
+    } else if (!link.isFullMenu && isFullMenuOpen && onNavigateHome) {
+      e.preventDefault();
+      onNavigateHome(link.href);
+    }
+  };
+
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    setIsMobileMenuOpen(false);
+    if (isFullMenuOpen && onNavigateHome) {
+      e.preventDefault();
+      onNavigateHome();
+    }
+  };
 
   const baseUrl = import.meta.env.BASE_URL;
 
@@ -81,7 +113,7 @@ export const Navbar: React.FC = () => {
             {/* Brand Logo a sinistra */}
             <a
               href="#"
-              onClick={() => setIsMobileMenuOpen(false)}
+              onClick={handleLogoClick}
               className="group flex items-center gap-2.5 sm:gap-3 rounded-xl py-1 focus:outline-none shrink-0"
               aria-label="Bar Pizzeria Le Bontà - Torna all'inizio della pagina"
             >
@@ -110,15 +142,24 @@ export const Navbar: React.FC = () => {
 
             {/* Desktop Navigation (lg: e superiori) */}
             <nav aria-label="Navigazione principale" className="hidden lg:flex items-center gap-1 xl:gap-2">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-lg text-sm xl:text-base font-medium text-brand-charcoal hover:text-brand-olive hover:bg-brand-olive-light/70 transition-colors"
-                >
-                  {link.label}
-                </a>
-              ))}
+              {navLinks.map((link) => {
+                const isActive = link.isFullMenu && isFullMenuOpen;
+                return (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-lg text-sm xl:text-base font-medium transition-colors ${
+                      isActive
+                        ? 'bg-brand-olive text-white font-semibold'
+                        : 'text-brand-charcoal hover:text-brand-olive hover:bg-brand-olive-light/70'
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
             </nav>
 
             {/* Desktop CTA (lg: e superiori) */}
@@ -168,7 +209,7 @@ export const Navbar: React.FC = () => {
       {/* Spacer h-16 per compensare l'header fixed su mobile/tablet (< lg) */}
       <div aria-hidden="true" className="h-16 lg:hidden shrink-0" />
 
-      {/* Pannello Menu Mobile e Backdrop FUORI da <header> per ancoraggio fixed diretto alla viewport a qualsiasi altezza di scroll */}
+      {/* Pannello Menu Mobile e Backdrop FUORI da <header> per ancoraggio fixed diretto alla viewport */}
       {isMobileMenuOpen && (
         <>
           {/* Sfondo Oscurato Sottostante (Backdrop) */}
@@ -185,11 +226,20 @@ export const Navbar: React.FC = () => {
             className="fixed inset-x-0 top-16 z-50 bg-[#FAF8F5] border-b border-stone-200 shadow-xl lg:hidden px-4 pt-3 pb-6 max-h-[calc(100vh-4rem)] overflow-y-auto"
           >
             <div className="flex flex-col divide-y divide-stone-200/70">
+              {isFullMenuOpen && (
+                <a
+                  href="#"
+                  onClick={handleLogoClick}
+                  className="px-3 py-3.5 text-lg font-bold text-brand-tomato hover:bg-brand-olive-light rounded-xl transition-colors"
+                >
+                  ← Torna alla Home
+                </a>
+              )}
               {navLinks.map((link) => (
                 <a
-                  key={link.href}
+                  key={link.label}
                   href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={(e) => handleNavClick(e, link)}
                   className="px-3 py-3.5 text-lg font-semibold text-brand-charcoal hover:bg-brand-olive-light hover:text-brand-olive rounded-xl transition-colors"
                 >
                   {link.label}

@@ -14,9 +14,15 @@ import { LegalModalType } from './LegalModals';
 
 interface FooterProps {
   onOpenModal: (modal: Exclude<LegalModalType, null>) => void;
+  onOpenFullMenu?: () => void;
+  onNavigateHome?: (targetHash?: string) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
+export const Footer: React.FC<FooterProps> = ({
+  onOpenModal,
+  onOpenFullMenu,
+  onNavigateHome,
+}) => {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -63,27 +69,72 @@ export const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
             <h3 className="font-serif font-bold text-xl text-white">Navigazione Rapida</h3>
             <ul className="space-y-2 text-sm text-brand-cream/85">
               <li>
-                <a href="#chi-siamo" className="hover:text-white transition-colors">
+                <a
+                  href="#chi-siamo"
+                  onClick={(e) => {
+                    if (onNavigateHome) {
+                      e.preventDefault();
+                      onNavigateHome('#chi-siamo');
+                    }
+                  }}
+                  className="hover:text-white transition-colors"
+                >
                   Il Forno a Legna &amp; Impasti Speciali
                 </a>
               </li>
               <li>
-                <a href="#menu" className="hover:text-white transition-colors">
-                  Menù Pizze, Calzoni &amp; Rosticceria (68 Voci)
+                <a
+                  href="#/menu"
+                  onClick={(e) => {
+                    if (onOpenFullMenu) {
+                      e.preventDefault();
+                      onOpenFullMenu();
+                    }
+                  }}
+                  className="hover:text-white transition-colors"
+                >
+                  Menù Completo Pizze &amp; Rosticceria (68 Voci)
                 </a>
               </li>
               <li>
-                <a href="#menu" className="hover:text-white transition-colors">
+                <a
+                  href="#/menu"
+                  onClick={(e) => {
+                    if (onOpenFullMenu) {
+                      e.preventDefault();
+                      onOpenFullMenu();
+                    }
+                  }}
+                  className="hover:text-white transition-colors"
+                >
                   Pizza al Metro &amp; Tessera Fedeltà
                 </a>
               </li>
               <li>
-                <a href="#recensioni" className="hover:text-white transition-colors">
+                <a
+                  href="#recensioni"
+                  onClick={(e) => {
+                    if (onNavigateHome) {
+                      e.preventDefault();
+                      onNavigateHome('#recensioni');
+                    }
+                  }}
+                  className="hover:text-white transition-colors"
+                >
                   Recensioni Clienti Verificate
                 </a>
               </li>
               <li>
-                <a href="#dove-siamo" className="hover:text-white transition-colors">
+                <a
+                  href="#dove-siamo"
+                  onClick={(e) => {
+                    if (onNavigateHome) {
+                      e.preventDefault();
+                      onNavigateHome('#dove-siamo');
+                    }
+                  }}
+                  className="hover:text-white transition-colors"
+                >
                   Orari, Mappa e Come Raggiungerci
                 </a>
               </li>

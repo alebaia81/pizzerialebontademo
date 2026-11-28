@@ -13,7 +13,11 @@ import {
 } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/menuData';
 
-export const Hero: React.FC = () => {
+interface HeroProps {
+  onOpenFullMenu?: () => void;
+}
+
+export const Hero: React.FC<HeroProps> = ({ onOpenFullMenu }) => {
   const baseUrl = import.meta.env.BASE_URL;
 
   const quickBadges = [
@@ -111,7 +115,13 @@ export const Hero: React.FC = () => {
               </a>
 
               <a
-                href="#menu"
+                href="#/menu"
+                onClick={(e) => {
+                  if (onOpenFullMenu) {
+                    e.preventDefault();
+                    onOpenFullMenu();
+                  }
+                }}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 whitespace-nowrap min-h-[48px] px-5 py-3.5 rounded-2xl bg-brand-surface hover:bg-brand-olive-light text-brand-olive border-2 border-brand-olive font-bold text-sm sm:text-base transition-all"
               >
                 <BookOpen className="w-5 h-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
