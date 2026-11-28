@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://alebaia81.github.io/pizzerialebontademo/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://alebaia81.github.io/pizzerialebontademo/images/forno-locale.avif</image:loc>
+      <image:title>Bar Pizzeria Trattoria Le Bontà - Forno a legna e sala a Caorso (PC)</image:title>
+      <image:caption>Pizza sottile cotta nel forno a legna e piatti della tradizione piacentina in Via Roma 10/B a Caorso (PC).</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://alebaia81.github.io/pizzerialebontademo/images/logo-lebonta.avif</image:loc>
+      <image:title>Logo Bar Pizzeria Trattoria Le Bontà Caorso</image:title>
+    </image:image>
+  </url>
+</urlset>
