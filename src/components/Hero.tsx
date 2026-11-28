@@ -10,6 +10,7 @@ import {
   MapPin,
   Accessibility,
   Ticket,
+  Ruler,
 } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/menuData';
 
@@ -60,7 +61,8 @@ export const Hero: React.FC = () => {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* Main 2-Column Hero Area with generous desktop gap */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-16 items-center">
           {/* Left Column: Text & CTAs */}
           <div className="lg:col-span-7 space-y-6">
             {/* Local Pill & Hours */}
@@ -84,12 +86,16 @@ export const Hero: React.FC = () => {
               Pizza sottile e croccante cotta a forno a legna, impasti speciali e Pizza al Metro.
             </h1>
 
-            {/* Subtitle */}
+            {/* Subtitle with aligned numeric breakdown */}
             <p className="text-base sm:text-lg lg:text-xl text-brand-charcoal/90 leading-relaxed max-w-2xl">
               Nel cuore di <strong>Caorso</strong>, un ambiente familiare, accogliente e senza
-              formalità dove gustare 54 pizze leggere e ben farcite — anche con impasto{' '}
+              formalità dove gustare{' '}
+              <strong>
+                54 pizze leggere e ben farcite, pizze al metro, calzoni e 14 sfizi di rosticceria
+              </strong>{' '}
+              — anche con impasto speciale{' '}
               <strong className="text-brand-olive">integrale, senza lattosio o senza lievito</strong>{' '}
-              senza sovrapprezzo — insieme a calzoni filanti, Pizza al Metro e sfizi di rosticceria.
+              senza sovrapprezzo.
             </p>
 
             {/* Primary & Secondary Buttons */}
@@ -136,92 +142,89 @@ export const Hero: React.FC = () => {
                 Ordina Asporto →
               </a>
             </div>
-
-            {/* Breathable Editorial Strengths Grid (No truncation, full readability) */}
-            <div className="pt-3 border-t border-brand-crust/20">
-              <p className="sr-only">Punti di forza della pizzeria:</p>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
-                {quickBadges.map((badge) => {
-                  const IconComponent = badge.icon;
-                  return (
-                    <li
-                      key={badge.label}
-                      className="flex items-start gap-3 py-1"
-                    >
-                      <div className="w-9 h-9 rounded-xl bg-brand-surface border border-brand-crust/25 text-brand-olive flex items-center justify-center shrink-0 shadow-sm mt-0.5">
-                        <IconComponent className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-                      </div>
-                      <div className="space-y-0.5">
-                        <p className="text-sm font-bold text-brand-charcoal leading-snug">
-                          {badge.label}
-                        </p>
-                        <p className="text-xs text-brand-muted leading-snug">
-                          {badge.detail}
-                        </p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
           </div>
 
-          {/* Right Column: Visual Showcase with AVIF */}
+          {/* Right Column: Clean Dual-Image Editorial Showcase (No overlapping badges/cards) */}
           <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-lg lg:max-w-none">
-              {/* Main Image Frame */}
-              <div className="relative rounded-3xl overflow-hidden border-4 border-brand-surface shadow-warm-lg bg-brand-olive aspect-[4/3]">
-                <picture className="w-full h-full block">
-                  <source srcSet={`${baseUrl}images/forno-locale.avif`} type="image/avif" />
-                  <img
-                    src={`${baseUrl}images/forno-locale.avif`}
-                    alt="Forno a legna e sala interna di Bar Pizzeria Le Bontà a Caorso"
-                    width={640}
-                    height={480}
-                    fetchPriority="high"
-                    className="w-full h-full object-cover"
-                  />
-                </picture>
-
-                {/* Artistic Overlay Badge inside image */}
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal/85 via-brand-charcoal/20 to-transparent flex flex-col justify-end p-6 text-brand-cream">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-tomato text-white text-xs font-bold w-fit mb-2 shadow-sm">
-                    <Flame className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                    Cottura a Forno a Legna
+            <div className="mx-auto max-w-lg lg:max-w-none space-y-4">
+              {/* Image 1: Clean Wood-Fired Oven Photo */}
+              <figure className="rounded-3xl overflow-hidden bg-brand-surface border-2 border-brand-crust/25 shadow-warm-lg">
+                <div className="aspect-[16/10] w-full overflow-hidden bg-brand-olive">
+                  <picture className="w-full h-full block">
+                    <source srcSet={`${baseUrl}images/forno-locale.avif`} type="image/avif" />
+                    <img
+                      src={`${baseUrl}images/forno-locale.avif`}
+                      alt="Il forno a legna tradizionale di Bar Pizzeria Le Bontà a Caorso"
+                      width={640}
+                      height={400}
+                      fetchPriority="high"
+                      className="w-full h-full object-cover"
+                    />
+                  </picture>
+                </div>
+                <figcaption className="px-4 py-3 bg-brand-surface flex items-center justify-between gap-2 text-xs sm:text-sm">
+                  <span className="inline-flex items-center gap-1.5 font-bold text-brand-olive">
+                    <Flame className="w-4 h-4 text-brand-tomato shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    Il nostro Forno a Legna
                   </span>
-                  <p className="font-serif font-bold text-2xl sm:text-3xl leading-tight">
-                    Croccantezza autentica, impasti leggeri e farciture generose.
-                  </p>
-                  <p className="text-xs sm:text-sm text-brand-cream/90 mt-1">
-                    Servizio al tavolo, dehor estivo e asporto rapido a Caorso (PC).
-                  </p>
-                </div>
-              </div>
+                  <span className="text-brand-muted font-medium">Sfoglia sottile e croccante</span>
+                </figcaption>
+              </figure>
 
-              {/* Floating Info Card: Orari Aggiornati */}
-              <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-6 bg-brand-surface rounded-2xl p-4 border border-brand-crust/25 shadow-warm max-w-xs">
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-brand-olive text-brand-cream flex items-center justify-center shrink-0">
-                    <Clock className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-brand-crust-dark">
-                      Orari Ufficiali (7 giorni su 7)
-                    </p>
-                    <p className="text-sm font-bold text-brand-charcoal mt-0.5">
-                      Pranzo: {BUSINESS_INFO.hours.lunch}
-                    </p>
-                    <p className="text-sm font-bold text-brand-charcoal">
-                      Cena: {BUSINESS_INFO.hours.dinner}
-                    </p>
-                    <p className="text-[11px] text-brand-olive font-medium mt-0.5">
-                      Aperti anche tutti i giorni festivi
-                    </p>
-                  </div>
+              {/* Image 2: Spectacular Pizza al Metro Photo on Rustic Table */}
+              <figure className="rounded-3xl overflow-hidden bg-brand-surface border-2 border-brand-crust/25 shadow-warm-lg">
+                <div className="aspect-[16/10] w-full overflow-hidden bg-brand-crust-dark">
+                  <picture className="w-full h-full block">
+                    <source srcSet={`${baseUrl}images/pizza_metro.avif`} type="image/avif" />
+                    <img
+                      src={`${baseUrl}images/pizza_metro.avif`}
+                      alt="Pizza al Metro servita su tagliere in legno presso Pizzeria Le Bontà Caorso"
+                      width={640}
+                      height={400}
+                      className="w-full h-full object-cover"
+                    />
+                  </picture>
                 </div>
-              </div>
+                <figcaption className="px-4 py-3 bg-brand-surface flex items-center justify-between gap-2 text-xs sm:text-sm">
+                  <span className="inline-flex items-center gap-1.5 font-bold text-brand-olive">
+                    <Ruler className="w-4 h-4 text-brand-tomato shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    Specialità Pizza al Metro
+                  </span>
+                  <span className="font-bold text-brand-tomato">
+                    Margherita € 14 • Farcita € 18
+                  </span>
+                </figcaption>
+              </figure>
             </div>
           </div>
+        </div>
+
+        {/* Bottom Full-Width Balanced 5-Column Strengths Grid */}
+        <div className="mt-12 sm:mt-14 lg:mt-16 pt-8 border-t border-brand-crust/20">
+          <p className="sr-only">Punti di forza della pizzeria:</p>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
+            {quickBadges.map((badge) => {
+              const IconComponent = badge.icon;
+              return (
+                <li
+                  key={badge.label}
+                  className="flex items-start gap-3.5 p-4 rounded-2xl bg-brand-surface/90 border border-brand-crust/20 shadow-sm"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-brand-olive-light/80 border border-brand-olive/20 text-brand-olive flex items-center justify-center shrink-0">
+                    <IconComponent className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+                  </div>
+                  <div className="space-y-0.5">
+                    <p className="text-sm sm:text-base font-bold text-brand-olive leading-snug">
+                      {badge.label}
+                    </p>
+                    <p className="text-xs sm:text-sm text-brand-charcoal/85 leading-snug">
+                      {badge.detail}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>
