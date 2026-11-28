@@ -107,30 +107,28 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
 
-        {/* Barra principale: h-16 compatta su mobile/tablet, spaziosa su desktop */}
+        {/* Barra principale: h-16 compatta su mobile/tablet, h-20 su desktop */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="h-16 lg:h-20 flex items-center justify-between gap-4">
+          <div className="h-16 lg:h-20 flex items-center justify-between gap-4 lg:gap-6">
             {/* Brand Logo a sinistra */}
             <a
               href="#"
               onClick={handleLogoClick}
-              className="group flex items-center gap-2.5 sm:gap-3 rounded-xl py-1 focus:outline-none shrink-0"
+              className="group flex items-center gap-3 sm:gap-3.5 rounded-xl focus:outline-none shrink-0"
               aria-label="Bar Pizzeria Le Bontà - Torna all'inizio della pagina"
             >
-              <div className="relative w-10 h-10 sm:w-11 sm:h-11 lg:w-14 lg:h-14 rounded-full overflow-hidden border-2 border-brand-crust bg-brand-cream flex items-center justify-center shrink-0 shadow-sm group-hover:border-brand-tomato transition-colors">
-                <picture className="w-full h-full flex items-center justify-center">
-                  <source srcSet={`${baseUrl}images/logo-lebonta.avif`} type="image/avif" />
-                  <img
-                    src={`${baseUrl}images/logo-lebonta.avif`}
-                    alt="Logo ufficiale Bar Pizzeria Le Bontà Caorso"
-                    width={56}
-                    height={56}
-                    className="w-full h-full object-contain"
-                  />
-                </picture>
-              </div>
+              <picture className="flex items-center shrink-0">
+                <source srcSet={`${baseUrl}images/logo-lebonta.avif`} type="image/avif" />
+                <img
+                  src={`${baseUrl}images/logo-lebonta.avif`}
+                  alt="Logo ufficiale Bar Pizzeria Le Bontà Caorso"
+                  width={64}
+                  height={64}
+                  className="h-12 sm:h-14 lg:h-16 w-auto object-contain scale-110 origin-left drop-shadow-xs transition-transform duration-200 group-hover:scale-[1.14]"
+                />
+              </picture>
 
-              <div className="flex flex-col whitespace-nowrap">
+              <div className="flex flex-col justify-center whitespace-nowrap pl-0.5">
                 <span className="text-[10px] sm:text-[11px] uppercase tracking-widest font-semibold text-brand-crust-dark leading-tight">
                   Bar • Pizzeria • Forno a Legna
                 </span>
