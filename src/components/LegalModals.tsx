@@ -248,7 +248,7 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
                     </h3>
                     <p>
                       Tutte le informazioni commerciali presenti sul sito — incluse le{' '}
-                      <strong>66 voci del listino ufficiale, i prezzi, gli ingredienti, gli orari di apertura (11:30–14:00 e 17:30–23:00 tutti i giorni)</strong>,
+                      <strong>68 voci del listino ufficiale, i prezzi, gli ingredienti, gli orari di apertura (11:30–14:00 e 17:30–23:00 tutti i giorni)</strong>,
                       le promozioni (Pizza al Metro, Impasti Speciali, Tessera Fedeltà 10 Pizze) e le
                       recensioni dei clienti — sono <strong>reali, non generate artificialmente</strong> e
                       provengono direttamente dal listino ufficiale e dalla scheda pubblica di{' '}

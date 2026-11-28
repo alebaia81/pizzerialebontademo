@@ -13,7 +13,11 @@
 
 ---
 
-## 2. Categorie e Voci del Menù (Dati per `src/data/menuData.ts`)
+## 2. Categorie e Voci del Menù (Dati per `src/data/menuData.ts` — 68 Voci Totali)
+
+### Categoria Speciale: Pizza al Metro (`metro`)
+1. **Pizza al Metro Margherita** — € 14,00 | *Pomodoro, mozzarella. Formato maxi ideale da condividere in famiglia o tra amici.* (Badge: `Offerta`)
+2. **Pizza al Metro Farcita** — € 18,00 | *Base pomodoro e mozzarella con farcitura a tua scelta tra i gusti del listino. Formato maxi da condividere.* (Badge: `Più Scelta per Gruppi`)
 
 ### Categoria A: Pizze Classiche (`classiche`)
 1. **Americana** — € 7,50 | *pomodoro, mozzarella, patatine fritte, würstel*

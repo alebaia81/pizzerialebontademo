@@ -110,7 +110,7 @@ export const Hero: React.FC = () => {
                 className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-brand-surface hover:bg-brand-olive-light text-brand-olive border-2 border-brand-olive font-bold text-base sm:text-lg transition-all"
               >
                 <BookOpen className="w-5 h-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                <span>Sfoglia il Menù (66 Voci)</span>
+                <span>Sfoglia il Menù (68 Voci)</span>
               </a>
             </div>
 

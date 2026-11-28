@@ -93,6 +93,6 @@ export const SERVICE_HIGHLIGHTS: ServiceHighlight[] = [
     description:
       'Ambiente raccolto, pulito e cordiale. Perfetto anche per gruppi con la nostra Pizza al Metro (€ 14 Margherita / € 18 Farcita), i calzoni e la rosticceria.',
     iconName: 'users',
-    badgeText: 'Pizza al Metro',
+    badgeText: '68 Voci a Listino',
   },
 ];

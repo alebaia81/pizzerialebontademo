@@ -1,5 +1,6 @@
 export type MenuCategoryId =
   | 'tutte'
+  | 'metro'
   | 'classiche'
   | 'farcite'
   | 'mare'
@@ -21,6 +22,14 @@ export interface AllergenInfo {
   description: string;
 }
 
+export type MenuItemBadge =
+  | 'Specialità'
+  | 'Vegetariana'
+  | 'Piccante'
+  | 'Pizza Bianca'
+  | 'Offerta'
+  | 'Più Scelta per Gruppi';
+
 export interface MenuItem {
   id: string;
   name: string;
@@ -30,7 +39,7 @@ export interface MenuItem {
   ingredients: string[];
   description?: string;
   allergens: AllergenId[];
-  badges?: Array<'Specialità' | 'Vegetariana' | 'Piccante' | 'Pizza Bianca'>;
+  badges?: MenuItemBadge[];
 }
 
 export interface MenuCategory {
@@ -183,8 +192,14 @@ export const MENU_CATEGORIES: MenuCategory[] = [
   {
     id: 'tutte',
     label: 'Tutto il Listino',
-    shortLabel: 'Tutti (66)',
-    description: 'Esplora tutte le 66 proposte tra pizze a forno a legna, calzoni e rosticceria.',
+    shortLabel: 'Tutti (68)',
+    description: 'Esplora tutte le 68 proposte tra Pizza al Metro, pizze a forno a legna, calzoni e rosticceria.',
+  },
+  {
+    id: 'metro',
+    label: 'Pizza al Metro',
+    shortLabel: 'Pizza al Metro (2)',
+    description: 'Formato maxi cotto nel forno a legna, ideale da condividere in famiglia o tra amici.',
   },
   {
     id: 'classiche',
@@ -219,6 +234,33 @@ export const MENU_CATEGORIES: MenuCategory[] = [
 ];
 
 export const MENU_ITEMS: MenuItem[] = [
+  // ==========================================
+  // CATEGORIA SPECIALE: PIZZA AL METRO (2 voci)
+  // ==========================================
+  {
+    id: 'metro-1-margherita',
+    name: 'Pizza al Metro Margherita',
+    category: 'metro',
+    price: 14.0,
+    priceFormatted: '€ 14,00',
+    ingredients: ['pomodoro', 'mozzarella'],
+    description: 'Pomodoro, mozzarella. Formato maxi ideale da condividere in famiglia o tra amici.',
+    allergens: ['glutine', 'lattosio'],
+    badges: ['Offerta', 'Vegetariana'],
+  },
+  {
+    id: 'metro-2-farcita',
+    name: 'Pizza al Metro Farcita',
+    category: 'metro',
+    price: 18.0,
+    priceFormatted: '€ 18,00',
+    ingredients: ['base pomodoro e mozzarella', 'farcitura a scelta tra i gusti del listino'],
+    description:
+      'Base pomodoro e mozzarella con farcitura a tua scelta tra i gusti del listino. Formato maxi da condividere.',
+    allergens: ['glutine', 'lattosio'],
+    badges: ['Più Scelta per Gruppi'],
+  },
+
   // ==========================================
   // CATEGORIA A: PIZZE CLASSICHE (29 voci)
   // ==========================================

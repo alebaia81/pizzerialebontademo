@@ -8,6 +8,7 @@ import {
   MessageCircle,
   ShieldAlert,
   Wheat,
+  CheckCircle2,
 } from 'lucide-react';
 import {
   MENU_CATEGORIES,
@@ -16,10 +17,11 @@ import {
   ALLERGENS_MAP,
   BUSINESS_INFO,
   MenuCategoryId,
+  MenuItemBadge,
   buildItemWhatsAppLink,
 } from '../data/menuData';
 
-type QuickBadgeFilter = 'all' | 'Vegetariana' | 'Piccante' | 'Pizza Bianca' | 'Specialità';
+type QuickBadgeFilter = 'all' | MenuItemBadge;
 
 export const MenuSection: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<MenuCategoryId>('tutte');
@@ -48,6 +50,7 @@ export const MenuSection: React.FC = () => {
   }, [selectedCategory, badgeFilter, normalizedQuery]);
 
   const categoryLabelsMap: Record<string, string> = {
+    metro: 'Pizza al Metro',
     classiche: 'Pizza Classica',
     farcite: 'Pizza Farcita',
     mare: 'Sapore di Mare',
@@ -71,129 +74,166 @@ export const MenuSection: React.FC = () => {
             id="menu-heading"
             className="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-brand-olive tracking-tight"
           >
-            Il Nostro Menù Pizze, Calzoni e Fritti
+            Il Nostro Menù Pizze, Pizza al Metro e Fritti
           </h2>
           <p className="text-base sm:text-lg text-brand-charcoal/85">
-            Tutte le nostre pizze sono cotte nel <strong>forno a legna</strong>. Cerca per nome o
-            ingrediente, filtra per categoria e prenota comodamente il tuo tavolo o l’asporto su
-            WhatsApp.
+            Tutte le nostre pizze sono cotte nel <strong>forno a legna</strong>. Scopri la{' '}
+            <strong>Pizza al Metro</strong>, cerca per ingrediente o filtra tra le{' '}
+            <strong>{MENU_ITEMS.length} voci</strong> del listino.
           </p>
         </div>
 
         {/* ============================================================
-            3 PROMOTIONAL BANNERS FROM OFFICIAL FLYER (MENU_DATA.md)
+            EDITORIAL HIGHLIGHT BOX (Bordo #8C6239 & Sfondo #FAF8F5)
            ============================================================ */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-12">
-          {/* Banner 1: Impasti Speciali senza sovrapprezzo */}
-          <div className="rounded-2xl bg-brand-olive-light/80 border border-brand-olive/25 p-5 sm:p-6 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-2 text-brand-olive font-bold text-xs uppercase tracking-wider mb-2">
-                <Wheat className="w-4 h-4 text-brand-tomato shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                <span>Nessun Sovrapprezzo</span>
-              </div>
-              <h3 className="font-serif font-bold text-xl sm:text-2xl text-brand-olive mb-1.5">
-                {PROMOTIONS.specialDoughs.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-brand-charcoal/85 mb-3">
-                {PROMOTIONS.specialDoughs.subtitle}
-              </p>
-              <ul className="space-y-2">
-                {PROMOTIONS.specialDoughs.options.map((opt) => (
-                  <li
-                    key={opt.name}
-                    className="p-2.5 rounded-xl bg-brand-surface border border-brand-olive/15 flex items-center justify-between gap-2"
-                  >
-                    <div>
-                      <p className="font-bold text-xs sm:text-sm text-brand-charcoal">{opt.name}</p>
-                      <p className="text-[11px] text-brand-muted">{opt.description}</p>
-                    </div>
-                    <span className="px-2 py-0.5 rounded-md bg-brand-olive text-white text-[11px] font-bold shrink-0">
-                      Prezzo listino
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+        <div className="rounded-3xl bg-brand-cream border-2 border-brand-crust shadow-warm p-6 sm:p-8 lg:p-10 mb-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Left / Main Highlight: Pizza al Metro (7 cols) */}
+            <div className="lg:col-span-7 flex flex-col justify-between space-y-6 lg:pr-6 lg:border-r border-brand-crust/25">
+              <div className="space-y-3">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-olive text-white text-xs font-bold uppercase tracking-wider">
+                  <Ruler className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Specialità da Condividere • Forno a Legna</span>
+                </div>
 
-          {/* Banner 2: Pizza al Metro */}
-          <div className="rounded-2xl bg-brand-crust-light border border-brand-crust/30 p-5 sm:p-6 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-2 text-brand-crust-dark font-bold text-xs uppercase tracking-wider mb-2">
-                <Ruler className="w-4 h-4 text-brand-tomato shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                <span>Ideale per Famiglie e Compagnie</span>
-              </div>
-              <h3 className="font-serif font-bold text-xl sm:text-2xl text-brand-olive mb-1.5">
-                {PROMOTIONS.pizzaAlMetro.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-brand-charcoal/85 mb-3">
-                {PROMOTIONS.pizzaAlMetro.subtitle}
-              </p>
+                <h3 className="font-serif font-bold text-3xl sm:text-4xl text-brand-olive leading-tight">
+                  Pizza al Metro: il formato maxi per famiglie e compagnie
+                </h3>
 
-              <div className="space-y-2.5 mb-4">
-                {PROMOTIONS.pizzaAlMetro.items.map((item) => (
-                  <div
-                    key={item.name}
-                    className="p-3 rounded-xl bg-brand-surface border border-brand-crust/25 flex items-center justify-between gap-3"
-                  >
+                <p className="text-sm sm:text-base text-brand-charcoal/90 leading-relaxed">
+                  Sottile, fragrante e cotta su pietra nel forno a legna: scegli la versione{' '}
+                  <strong>Margherita</strong> oppure componi la <strong>Farcita</strong> con i tuoi
+                  gusti preferiti del listino, perfetta sia al tavolo sia da asporto.
+                </p>
+
+                {/* Two Pizza al Metro Price Cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                  <div className="p-4 rounded-2xl bg-brand-surface border border-brand-crust/35 shadow-sm flex flex-col justify-between">
                     <div>
-                      <p className="font-bold text-sm text-brand-charcoal">{item.name}</p>
-                      <p className="text-xs text-brand-muted">{item.description}</p>
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <span className="px-2 py-0.5 rounded-md bg-brand-tomato text-white text-[11px] font-bold uppercase tracking-wider">
+                          Offerta
+                        </span>
+                        <span className="font-serif font-bold text-2xl sm:text-3xl text-brand-tomato">
+                          € 14,00
+                        </span>
+                      </div>
+                      <h4 className="font-serif font-bold text-xl text-brand-charcoal">
+                        Pizza al Metro Margherita
+                      </h4>
+                      <p className="text-xs text-brand-muted mt-1 leading-relaxed">
+                        Pomodoro, mozzarella. Formato maxi ideale da condividere in famiglia o tra
+                        amici.
+                      </p>
                     </div>
-                    <span className="font-serif font-bold text-xl text-brand-tomato shrink-0">
-                      {item.priceFormatted}
-                    </span>
                   </div>
-                ))}
+
+                  <div className="p-4 rounded-2xl bg-brand-surface border-2 border-brand-olive shadow-sm flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <span className="px-2 py-0.5 rounded-md bg-brand-olive text-white text-[11px] font-bold uppercase tracking-wider">
+                          Più Scelta per Gruppi
+                        </span>
+                        <span className="font-serif font-bold text-2xl sm:text-3xl text-brand-olive">
+                          € 18,00
+                        </span>
+                      </div>
+                      <h4 className="font-serif font-bold text-xl text-brand-charcoal">
+                        Pizza al Metro Farcita
+                      </h4>
+                      <p className="text-xs text-brand-muted mt-1 leading-relaxed">
+                        Base pomodoro e mozzarella con farcitura a tua scelta tra i gusti del
+                        listino.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons for Pizza al Metro */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                <a
+                  href={BUSINESS_INFO.whatsappLinks.pizzaAlMetro}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-brand-tomato hover:bg-brand-tomato-dark text-white font-bold text-sm sm:text-base shadow-sm transition-colors"
+                >
+                  <MessageCircle className="w-5 h-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Ordina Pizza al Metro su WhatsApp</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory('metro');
+                    setBadgeFilter('all');
+                    setSearchQuery('');
+                  }}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-brand-surface hover:bg-brand-olive-light text-brand-olive border border-brand-crust/40 font-semibold text-xs sm:text-sm transition-colors"
+                >
+                  <span>Filtra nel listino →</span>
+                </button>
               </div>
             </div>
 
-            <a
-              href={BUSINESS_INFO.whatsappLinks.pizzaAlMetro}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-brand-olive hover:bg-brand-olive-dark text-white font-semibold text-xs sm:text-sm transition-colors"
-            >
-              <MessageCircle className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-              <span>Prenota la Pizza al Metro su WhatsApp</span>
-            </a>
-          </div>
+            {/* Right Column: Impasti Speciali + Promozione Fedeltà (5 cols) */}
+            <div className="lg:col-span-5 flex flex-col justify-between space-y-5">
+              {/* Sub-box 1: Impasti Speciali a prezzo di listino */}
+              <div className="p-5 rounded-2xl bg-brand-surface border border-brand-crust/25 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-2 text-brand-olive font-bold text-xs uppercase tracking-wider">
+                    <Wheat className="w-4 h-4 text-brand-tomato shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    <span>Impasti Speciali a Prezzo di Listino</span>
+                  </div>
+                  <span className="px-2 py-0.5 rounded bg-brand-olive-light text-brand-olive font-bold text-[11px]">
+                    € 0,00 extra
+                  </span>
+                </div>
 
-          {/* Banner 3: Tessera Fedeltà 10 Pizze */}
-          <div className="rounded-2xl bg-brand-tomato-light border border-brand-tomato/30 p-5 sm:p-6 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-2 text-brand-tomato font-bold text-xs uppercase tracking-wider mb-2">
-                <Award className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                <span>Promozione Fedeltà Asporto</span>
+                <p className="text-xs sm:text-sm text-brand-charcoal/85">
+                  Disponibili su richiesta <strong>senza alcun sovrapprezzo</strong> su tutte le
+                  pizze del menù:
+                </p>
+
+                <ul className="space-y-2">
+                  {PROMOTIONS.specialDoughs.options.map((opt) => (
+                    <li
+                      key={opt.name}
+                      className="flex items-start gap-2.5 text-xs sm:text-sm text-brand-charcoal"
+                    >
+                      <CheckCircle2
+                        className="w-4 h-4 text-brand-olive shrink-0 mt-0.5"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <strong className="text-brand-charcoal">{opt.name}:</strong>{' '}
+                        <span className="text-brand-muted">{opt.description}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <h3 className="font-serif font-bold text-xl sm:text-2xl text-brand-olive mb-1.5">
-                {PROMOTIONS.loyaltyCard.title}
-              </h3>
-              <div className="my-3 p-3.5 rounded-xl bg-brand-tomato text-white shadow-sm">
-                <p className="font-serif font-bold text-xl sm:text-2xl leading-snug">
+
+              {/* Sub-box 2: Promozione Fedeltà 10 Pizze */}
+              <div className="p-5 rounded-2xl bg-brand-olive text-brand-cream space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-2 text-brand-cream font-bold text-xs uppercase tracking-wider">
+                    <Award className="w-4 h-4 text-brand-tomato-light shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    <span>{PROMOTIONS.loyaltyCard.title}</span>
+                  </div>
+                  <span className="px-2 py-0.5 rounded bg-brand-tomato text-white font-bold text-[11px]">
+                    10° in Omaggio
+                  </span>
+                </div>
+
+                <p className="font-serif font-bold text-2xl text-white leading-snug">
                   {PROMOTIONS.loyaltyCard.highlight}
                 </p>
-              </div>
-              <p className="text-xs sm:text-sm text-brand-charcoal/90 leading-relaxed">
-                {PROMOTIONS.loyaltyCard.description}
-              </p>
 
-              {/* Visual 10-stamp card representation */}
-              <div
-                aria-hidden="true"
-                className="grid grid-cols-5 gap-1.5 mt-4 p-2.5 rounded-xl bg-brand-surface border border-brand-tomato/20"
-              >
-                {Array.from({ length: 9 }).map((_, idx) => (
-                  <div
-                    key={idx}
-                    className="h-7 rounded-lg bg-brand-olive-light border border-brand-olive/25 flex items-center justify-center text-[11px] font-bold text-brand-olive"
-                  >
-                    #{idx + 1}
-                  </div>
-                ))}
-                <div className="h-7 rounded-lg bg-brand-tomato text-white flex items-center justify-center text-[10px] font-bold">
-                  OMAGGIO
-                </div>
+                <p className="text-xs text-brand-cream/90 leading-relaxed">
+                  {PROMOTIONS.loyaltyCard.description}
+                </p>
               </div>
             </div>
           </div>
@@ -207,7 +247,7 @@ export const MenuSection: React.FC = () => {
           <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3">
             <div className="relative flex-1">
               <label htmlFor="menu-search-input" className="sr-only">
-                Cerca pizza, calzone, rosticceria o ingrediente
+                Cerca pizza, Pizza al Metro, calzone, rosticceria o ingrediente
               </label>
               <Search
                 className="w-5 h-5 text-brand-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -219,7 +259,7 @@ export const MenuSection: React.FC = () => {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Cerca per nome o ingrediente (es. porcini, bufala, gorgonzola, piccante, calamari...)"
+                placeholder="Cerca per nome o ingrediente (es. metro, porcini, bufala, gorgonzola, piccante, calamari...)"
                 className="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-brand-surface border border-brand-crust/35 text-brand-charcoal placeholder:text-brand-muted/80 text-sm sm:text-base focus:border-brand-olive"
               />
               {searchQuery && (
@@ -303,19 +343,29 @@ export const MenuSection: React.FC = () => {
             >
               {MENU_CATEGORIES.map((cat) => {
                 const isActive = selectedCategory === cat.id;
+                const isMetro = cat.id === 'metro';
                 return (
                   <button
                     key={cat.id}
                     type="button"
                     onClick={() => setSelectedCategory(cat.id)}
                     aria-pressed={isActive}
-                    className={`px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all ${
+                    className={`px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all inline-flex items-center gap-1.5 ${
                       isActive
                         ? 'bg-brand-olive text-white shadow-sm'
+                        : isMetro
+                        ? 'bg-brand-surface text-brand-olive border-2 border-brand-crust hover:bg-brand-crust-light font-bold'
                         : 'bg-brand-surface text-brand-charcoal border border-brand-crust/25 hover:border-brand-olive hover:bg-brand-olive-light/50'
                     }`}
                   >
-                    {cat.shortLabel}
+                    {isMetro && (
+                      <Ruler
+                        className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-brand-tomato'}`}
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span>{cat.shortLabel}</span>
                   </button>
                 );
               })}
@@ -328,10 +378,11 @@ export const MenuSection: React.FC = () => {
             {(
               [
                 { id: 'all', label: 'Tutte le caratteristiche' },
-                { id: 'Specialità', label: '★ Specialità della Casa' },
-                { id: 'Vegetariana', label: '🌿 Vegetariane' },
-                { id: 'Piccante', label: '🌶️ Piccanti' },
-                { id: 'Pizza Bianca', label: '🧀 Pizze Bianche' },
+                { id: 'Offerta', label: 'Offerta Pizza al Metro' },
+                { id: 'Specialità', label: 'Specialità della Casa' },
+                { id: 'Vegetariana', label: 'Vegetariane' },
+                { id: 'Piccante', label: 'Piccanti' },
+                { id: 'Pizza Bianca', label: 'Pizze Bianche' },
               ] as const
             ).map((pill) => {
               const active = badgeFilter === pill.id;
@@ -389,7 +440,7 @@ export const MenuSection: React.FC = () => {
               }}
               className="text-xs font-bold text-brand-tomato hover:text-brand-tomato-dark underline underline-offset-4 w-fit"
             >
-              Mostra tutto il listino (66 voci)
+              Mostra tutto il listino ({MENU_ITEMS.length} voci)
             </button>
           )}
         </div>
@@ -421,12 +472,15 @@ export const MenuSection: React.FC = () => {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-12">
             {filteredItems.map((item) => {
-              const isHouseSpecialty = item.badges?.includes('Specialità');
+              const isHighlighted =
+                item.category === 'metro' || item.badges?.includes('Specialità');
               return (
                 <article
                   key={item.id}
                   className={`rounded-2xl p-5 transition-all flex flex-col justify-between ${
-                    isHouseSpecialty
+                    item.category === 'metro'
+                      ? 'bg-brand-cream border-2 border-brand-crust shadow-warm'
+                      : isHighlighted
                       ? 'bg-brand-olive-light/50 border-2 border-brand-olive shadow-warm'
                       : 'bg-brand-cream/70 border border-brand-crust/20 hover:border-brand-crust/50 hover:bg-brand-cream shadow-sm'
                   }`}
@@ -444,10 +498,10 @@ export const MenuSection: React.FC = () => {
                             <span
                               key={badge}
                               className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${
-                                badge === 'Specialità'
-                                  ? 'bg-brand-olive text-white'
-                                  : badge === 'Piccante'
+                                badge === 'Offerta' || badge === 'Piccante'
                                   ? 'bg-brand-tomato text-white'
+                                  : badge === 'Più Scelta per Gruppi' || badge === 'Specialità'
+                                  ? 'bg-brand-olive text-white'
                                   : badge === 'Vegetariana'
                                   ? 'bg-brand-olive-light text-brand-olive border border-brand-olive/30'
                                   : 'bg-brand-crust-light text-brand-crust-dark border border-brand-crust/30'
@@ -476,7 +530,7 @@ export const MenuSection: React.FC = () => {
                     </p>
 
                     {item.description && (
-                      <p className="text-xs font-medium text-brand-olive mt-1.5">
+                      <p className="text-xs font-medium text-brand-olive mt-2 leading-relaxed">
                         {item.description}
                       </p>
                     )}

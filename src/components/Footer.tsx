@@ -69,7 +69,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
               </li>
               <li>
                 <a href="#menu" className="hover:text-white transition-colors">
-                  Menù Pizze, Calzoni &amp; Rosticceria (66 Voci)
+                  Menù Pizze, Calzoni &amp; Rosticceria (68 Voci)
                 </a>
               </li>
               <li>

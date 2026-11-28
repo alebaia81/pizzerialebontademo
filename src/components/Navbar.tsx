@@ -35,11 +35,10 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-all duration-200 ${
-        isScrolled
-          ? 'bg-brand-cream/95 backdrop-blur-md shadow-warm border-b border-brand-crust/20 py-2.5'
-          : 'bg-brand-cream border-b border-brand-crust/15 py-3.5'
-      }`}
+      className={`sticky top-0 z-40 w-full transition-all duration-200 ${isScrolled
+        ? 'bg-brand-cream/95 backdrop-blur-md shadow-warm border-b border-brand-crust/20 py-2.5'
+        : 'bg-brand-cream border-b border-brand-crust/15 py-3.5'
+        }`}
     >
       {/* Skip link per accessibilità WCAG 2.2 AA da tastiera */}
       <a
