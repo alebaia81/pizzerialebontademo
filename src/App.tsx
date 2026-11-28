@@ -14,10 +14,10 @@ export function App() {
   const [activeLegalModal, setActiveLegalModal] = useState<LegalModalType>(null);
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden flex flex-col bg-brand-cream text-brand-charcoal selection:bg-brand-olive selection:text-white">
+    <div className="min-h-screen w-full flex flex-col bg-brand-cream text-brand-charcoal selection:bg-brand-olive selection:text-white">
       <Navbar />
 
-      <main id="main-content" className="flex-1 w-full">
+      <main id="main-content" className="flex-1 w-full overflow-x-clip">
         <Hero />
         <AboutSection />
         <MenuSection />
