@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/menuData';
 import { LegalModalType } from './LegalModals';
+import { Logo } from './Logo';
 
 interface FooterProps {
   onOpenModal: (modal: Exclude<LegalModalType, null>) => void;
@@ -31,26 +32,19 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-brand-cream/15">
           {/* Column 1: Brand Identity */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-brand-cream border-2 border-brand-crust overflow-hidden flex items-center justify-center shrink-0">
-                <img
-                  src={`${import.meta.env.BASE_URL}images/logo-lebonta.avif`}
-                  alt="Logo Bar Pizzeria Le Bontà"
-                  width={48}
-                  height={48}
-                  loading="lazy"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <div>
-                <p className="text-[11px] uppercase tracking-widest text-brand-crust-light/80 font-semibold">
-                  Bar • Pizzeria • Forno a Legna
-                </p>
-                <p className="font-serif font-bold text-2xl sm:text-3xl text-white leading-none">
-                  {BUSINESS_INFO.name}
-                </p>
-              </div>
-            </div>
+            <a
+              href="#"
+              onClick={(e) => {
+                if (onNavigateHome) {
+                  e.preventDefault();
+                  onNavigateHome();
+                }
+              }}
+              className="group inline-flex items-center rounded-xl focus:outline-none"
+              aria-label="Bar Pizzeria Le Bontà - Torna all'inizio della pagina"
+            >
+              <Logo variant="dark" />
+            </a>
 
             <p className="text-sm text-brand-cream/85 leading-relaxed max-w-md">
               Pizza sottile e croccante cotta nel forno a legna (anche con impasto integrale, senza

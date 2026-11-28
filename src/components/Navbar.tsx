@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Phone, MessageCircle, Flame } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/menuData';
+import { Logo } from './Logo';
 
 interface NavbarProps {
   isFullMenuOpen?: boolean;
@@ -67,8 +68,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     }
   };
 
-  const baseUrl = import.meta.env.BASE_URL;
-
   return (
     <>
       <header className="fixed lg:sticky top-0 inset-x-0 z-50 w-full bg-[#FAF8F5]/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
@@ -110,32 +109,14 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Barra principale: h-16 compatta su mobile/tablet, h-20 su desktop */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="h-16 lg:h-20 flex items-center justify-between gap-4 lg:gap-6">
-            {/* Brand Logo a sinistra */}
+            {/* Brand Logo Vettoriale Artigianale a sinistra */}
             <a
               href="#"
               onClick={handleLogoClick}
-              className="group flex items-center gap-3 sm:gap-3.5 rounded-xl focus:outline-none shrink-0"
+              className="group flex items-center rounded-xl focus:outline-none shrink-0"
               aria-label="Bar Pizzeria Le Bontà - Torna all'inizio della pagina"
             >
-              <picture className="flex items-center shrink-0">
-                <source srcSet={`${baseUrl}images/logo-lebonta.avif`} type="image/avif" />
-                <img
-                  src={`${baseUrl}images/logo-lebonta.avif`}
-                  alt="Logo ufficiale Bar Pizzeria Le Bontà Caorso"
-                  width={64}
-                  height={64}
-                  className="h-12 sm:h-14 lg:h-16 w-auto object-contain scale-110 origin-left drop-shadow-xs transition-transform duration-200 group-hover:scale-[1.14]"
-                />
-              </picture>
-
-              <div className="flex flex-col justify-center whitespace-nowrap pl-0.5">
-                <span className="text-[10px] sm:text-[11px] uppercase tracking-widest font-semibold text-brand-crust-dark leading-tight">
-                  Bar • Pizzeria • Forno a Legna
-                </span>
-                <span className="font-serif font-bold text-xl sm:text-2xl lg:text-3xl text-brand-olive leading-none tracking-tight">
-                  Le Bontà
-                </span>
-              </div>
+              <Logo variant="light" />
             </a>
 
             {/* Desktop Navigation (lg: e superiori) */}
