@@ -143,30 +143,8 @@ export const Navbar: React.FC = () => {
             </a>
           </div>
 
-          {/* Mobile & Tablet (< lg) Compact Actions + Accessible Hamburger Button (44x44px WCAG target) */}
-          <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden shrink-0">
-            <a
-              href={BUSINESS_INFO.contacts.landlineHref}
-              className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-2.5 rounded-xl border border-brand-crust/35 bg-brand-surface text-brand-olive hover:bg-brand-olive-light transition-colors"
-              aria-label={`Chiama il numero fisso ${BUSINESS_INFO.contacts.landlineDisplay}`}
-            >
-              <Phone className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-              <span className="hidden sm:inline ml-1.5 text-xs font-bold text-brand-charcoal whitespace-nowrap">
-                {BUSINESS_INFO.contacts.landlineDisplay}
-              </span>
-            </a>
-
-            <a
-              href={BUSINESS_INFO.whatsappLinks.tableReservation}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-3.5 rounded-xl bg-brand-tomato hover:bg-brand-tomato-dark text-white font-semibold text-xs sm:text-sm shadow-sm whitespace-nowrap"
-              aria-label="Prenota su WhatsApp"
-            >
-              <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-              <span>Prenota</span>
-            </a>
-
+          {/* Mobile & Tablet (< lg): Solo bottone Menu Hamburger a destra (44x44px WCAG target) */}
+          <div className="flex items-center lg:hidden shrink-0">
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen((prev) => !prev)}
@@ -176,9 +154,9 @@ export const Navbar: React.FC = () => {
               aria-label={isMobileMenuOpen ? 'Chiudi menù di navigazione' : 'Apri menù di navigazione'}
             >
               {isMobileMenuOpen ? (
-                <X className="w-5 h-5 text-brand-olive" strokeWidth={1.75} aria-hidden="true" />
+                <X className="w-6 h-6 text-brand-olive" strokeWidth={1.75} aria-hidden="true" />
               ) : (
-                <Menu className="w-5 h-5 text-brand-olive" strokeWidth={1.75} aria-hidden="true" />
+                <Menu className="w-6 h-6 text-brand-olive" strokeWidth={1.75} aria-hidden="true" />
               )}
             </button>
           </div>

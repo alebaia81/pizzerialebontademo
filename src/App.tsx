@@ -27,11 +27,11 @@ export function App() {
 
       <Footer onOpenModal={(modal) => setActiveLegalModal(modal)} />
 
-      {/* Barra Fissa Mobile (< md) con doppia azione rapida: Chiama (0523 814270) e Prenota WhatsApp */}
+      {/* Barra Fissa Mobile/Tablet (< lg) con doppia azione rapida: Chiama (0523 814270) e Prenota WhatsApp */}
       <div
         role="region"
         aria-label="Azioni rapide di contatto e prenotazione"
-        className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-brand-surface/95 backdrop-blur-md border-t-2 border-brand-crust/30 px-3 py-2.5 shadow-warm-lg"
+        className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-brand-surface/95 backdrop-blur-md border-t-2 border-brand-crust/30 px-3 py-2.5 shadow-warm-lg"
       >
         <div className="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
           <a

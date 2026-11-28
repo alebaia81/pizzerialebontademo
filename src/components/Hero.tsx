@@ -59,11 +59,11 @@ export const Hero: React.FC = () => {
         className="pointer-events-none absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-brand-olive/10 blur-3xl"
       />
 
-      {/* Upper Hero Area: 1 col on mobile/tablet, 42% Text / 58% Large Visual Collage on desktop (lg:) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:pt-10 sm:pb-14 lg:pt-14 lg:pb-20 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 xl:gap-14 items-center">
-          {/* Left Column (5 cols on desktop): Typography & CTAs */}
-          <div className="lg:col-span-5 space-y-5 sm:space-y-6">
+      {/* Upper Hero Area: Images first on mobile/tablet (< lg), 42% Text / 58% Visual Collage on desktop (lg:) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-10 sm:pt-8 sm:pb-14 lg:pt-14 lg:pb-20 relative">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 xl:gap-14 items-center">
+          {/* Left Column (Text & CTAs): order-last on mobile/tablet, order-first on desktop (lg:) */}
+          <div className="order-last lg:order-first lg:col-span-5 space-y-4 sm:space-y-6">
             {/* Local Pill & Hours */}
             <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 px-3 sm:px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-brand-surface border border-brand-crust/30 shadow-sm text-xs sm:text-sm font-medium text-brand-olive max-w-full">
               <span className="inline-flex items-center gap-1.5 font-semibold text-brand-tomato">
@@ -86,7 +86,7 @@ export const Hero: React.FC = () => {
             </h1>
 
             {/* Subtitle with aligned numeric breakdown */}
-            <p className="text-base sm:text-lg text-brand-charcoal/90 leading-relaxed">
+            <p className="text-sm sm:text-lg text-brand-charcoal/90 leading-relaxed">
               Nel cuore di <strong>Caorso</strong>, un ambiente familiare, accogliente e senza
               formalità dove gustare{' '}
               <strong>
@@ -143,11 +143,11 @@ export const Hero: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column (7 cols on desktop): Dual-Image Collage safe from horizontal overflow on 360px/375px */}
-          <div className="lg:col-span-7 w-full overflow-hidden">
-            <div className="relative w-full lg:min-h-[580px] xl:min-h-[620px] flex flex-col justify-between">
-              {/* Top-Left Photo (La Tradizione): Wood-Fired Oven & Counter */}
-              <div className="w-[92%] sm:w-[84%] lg:w-[80%] h-[220px] sm:h-[320px] lg:h-[400px] xl:h-[420px] rounded-2xl sm:rounded-3xl overflow-hidden border-4 border-brand-surface shadow-warm-lg bg-brand-olive transition-transform duration-500 lg:hover:scale-[1.01]">
+          {/* Right Column (Visual Block): order-first on mobile/tablet (< lg) with compact h-56 sm:h-72 and zero negative margins; staggered large collage on desktop (lg:) */}
+          <div className="order-first lg:order-last lg:col-span-7 w-full">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4 h-56 sm:h-72 lg:block lg:h-auto lg:min-h-[580px] xl:min-h-[620px] relative w-full">
+              {/* Photo 1 (La Tradizione): Wood-Fired Oven & Counter */}
+              <div className="w-full h-full lg:w-[80%] lg:h-[400px] xl:h-[420px] rounded-2xl sm:rounded-3xl overflow-hidden border-2 sm:border-4 border-brand-surface shadow-warm-lg bg-brand-olive transition-transform duration-500 lg:hover:scale-[1.01]">
                 <picture className="w-full h-full block">
                   <source srcSet={`${baseUrl}images/forno-locale.avif`} type="image/avif" />
                   <img
@@ -161,8 +161,8 @@ export const Hero: React.FC = () => {
                 </picture>
               </div>
 
-              {/* Bottom-Right Staggered Photo (Il Prodotto): Pizza al Metro on Rustic Table */}
-              <div className="w-[92%] sm:w-[82%] lg:w-[76%] ml-auto -mt-10 sm:-mt-20 lg:-mt-28 xl:-mt-32 relative z-10 h-[220px] sm:h-[320px] lg:h-[380px] xl:h-[400px] rounded-2xl sm:rounded-3xl overflow-hidden border-4 sm:border-[6px] border-brand-cream shadow-2xl bg-brand-crust-dark transition-transform duration-500 lg:hover:-translate-y-1">
+              {/* Photo 2 (Il Prodotto): Pizza al Metro on Rustic Table (no negative margin on < lg, staggered on lg:) */}
+              <div className="w-full h-full lg:w-[76%] lg:ml-auto lg:-mt-28 xl:-mt-32 relative z-10 lg:h-[380px] xl:h-[400px] rounded-2xl sm:rounded-3xl overflow-hidden border-2 sm:border-4 lg:border-[6px] border-brand-cream shadow-warm-lg lg:shadow-2xl bg-brand-crust-dark transition-transform duration-500 lg:hover:-translate-y-1">
                 <picture className="w-full h-full block">
                   <source srcSet={`${baseUrl}images/pizza_metro.avif`} type="image/avif" />
                   <img
