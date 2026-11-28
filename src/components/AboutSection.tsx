@@ -59,45 +59,46 @@ export const AboutSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Two Visual Feature Cards: Forno a Legna & Pizza al Metro / Rosticceria */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-14">
-          {/* Card 1: Pizzeria Forno a Legna & Impasti Speciali */}
-          <article className="rounded-3xl bg-brand-surface border border-brand-crust/25 shadow-warm overflow-hidden flex flex-col">
-            <div className="relative h-56 sm:h-64 bg-brand-olive overflow-hidden">
+        {/* Two Symmetrical Visual Feature Cards: Pizza Classica & Pizza al Metro */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch mb-14">
+          {/* Card 1 (Left): Pizza Classica Tonda Sottile & Impasti Speciali */}
+          <article className="h-full rounded-3xl bg-brand-surface border border-brand-crust/25 shadow-warm overflow-hidden flex flex-col">
+            <div className="relative h-64 sm:h-72 bg-brand-olive overflow-hidden shrink-0">
               <picture className="w-full h-full block">
-                <source srcSet={`${baseUrl}images/forno-locale.avif`} type="image/avif" />
+                <source srcSet={`${baseUrl}images/pizza-classica.avif`} type="image/avif" />
                 <img
-                  src={`${baseUrl}images/forno-locale.avif`}
-                  alt="Forno a legna acceso presso Bar Pizzeria Le Bontà Caorso"
+                  src={`${baseUrl}images/pizza-classica.avif`}
+                  alt="Pizza tonda sottile appena sfornata al piatto sul tavolo rustico con forno a legna acceso sullo sfondo"
                   width={640}
                   height={420}
                   loading="lazy"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.02]"
                 />
               </picture>
               <div className="absolute top-4 left-4">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-tomato text-white text-xs font-bold shadow-sm">
-                  <Flame className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                  Forno a Legna &amp; Impasti
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-olive/95 backdrop-blur-sm border border-brand-cream/25 text-white text-xs font-bold shadow-md">
+                  <Flame className="w-3.5 h-3.5 text-brand-tomato-light shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Forno a Legna &amp; Impasti</span>
                 </span>
               </div>
             </div>
 
-            <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
-              <div className="space-y-3">
-                <h3 className="font-serif font-bold text-2xl sm:text-3xl text-brand-olive">
+            <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+              <div className="space-y-4">
+                <h3 className="font-serif font-bold text-2xl sm:text-3xl text-brand-olive leading-snug">
                   Pizza sottile, croccante e altamente digeribile
                 </h3>
                 <p className="text-brand-charcoal/90 text-sm sm:text-base leading-relaxed">
                   Cotta rigorosamente nel <strong>forno a legna</strong>, la nostra pizza conquista
-                  per la sfoglia sottile, il bordo fragrante e la farcitura generosa. Oltre all’impasto
-                  classico, prepariamo su richiesta <strong>senza alcun sovrapprezzo</strong>:
+                  per la sfoglia sottile, il bordo fragrante e la farcitura generosa. Oltre
+                  all’impasto classico, prepariamo su richiesta{' '}
+                  <strong>senza alcun sovrapprezzo</strong>:
                 </p>
                 <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
                   {['Pizza Integrale', 'Senza Lattosio', 'Senza Lievito'].map((dough) => (
                     <li
                       key={dough}
-                      className="flex items-center gap-2 px-3 py-2 rounded-xl bg-brand-olive-light/70 text-brand-olive font-semibold text-xs sm:text-sm"
+                      className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-brand-olive-light/75 border border-brand-olive/20 text-brand-olive font-semibold text-xs sm:text-sm"
                     >
                       <CheckCircle2 className="w-4 h-4 text-brand-tomato shrink-0" strokeWidth={1.75} aria-hidden="true" />
                       <span>{dough}</span>
@@ -106,7 +107,7 @@ export const AboutSection: React.FC = () => {
                 </ul>
               </div>
 
-              <div className="pt-3 border-t border-brand-crust/15 flex items-center justify-between text-xs sm:text-sm">
+              <div className="pt-4 border-t border-brand-crust/15 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
                 <span className="font-medium text-brand-muted">
                   54 pizze tra Classiche, Farcite e Sapore di Mare
                 </span>
@@ -120,37 +121,38 @@ export const AboutSection: React.FC = () => {
             </div>
           </article>
 
-          {/* Card 2: Pizza al Metro, Calzoni & Rosticceria */}
-          <article className="rounded-3xl bg-brand-surface border border-brand-crust/25 shadow-warm overflow-hidden flex flex-col">
-            <div className="relative h-56 sm:h-64 bg-brand-olive overflow-hidden">
+          {/* Card 2 (Right): Pizza al Metro, Calzoni filanti e Rosticceria */}
+          <article className="h-full rounded-3xl bg-brand-surface border border-brand-crust/25 shadow-warm overflow-hidden flex flex-col">
+            <div className="relative h-64 sm:h-72 bg-brand-crust-dark overflow-hidden shrink-0">
               <picture className="w-full h-full block">
                 <source srcSet={`${baseUrl}images/pizza_metro.avif`} type="image/avif" />
                 <img
                   src={`${baseUrl}images/pizza_metro.avif`}
-                  alt="Pizza al Metro cotta nel forno a legna presso Bar Pizzeria Le Bontà Caorso"
+                  alt="Pizza al Metro calda e farcita servita su tavolo rustico in legno presso Bar Pizzeria Le Bontà Caorso"
                   width={640}
                   height={420}
                   loading="lazy"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.02]"
                 />
               </picture>
               <div className="absolute top-4 left-4">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-olive text-white text-xs font-bold shadow-sm">
-                  <Ruler className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                  Pizza al Metro &amp; Sfizi
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-olive/95 backdrop-blur-sm border border-brand-cream/25 text-white text-xs font-bold shadow-md">
+                  <Ruler className="w-3.5 h-3.5 text-brand-tomato-light shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Pizza al Metro &amp; Sfizi</span>
                 </span>
               </div>
             </div>
 
-            <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
-              <div className="space-y-3">
-                <h3 className="font-serif font-bold text-2xl sm:text-3xl text-brand-olive">
-                  Pizza al Metro, Calzoni filanti e Rosticceria croccante
+            <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+              <div className="space-y-4">
+                <h3 className="font-serif font-bold text-2xl sm:text-3xl text-brand-olive leading-snug">
+                  Pizza al Metro, Calzoni filanti e Rosticceria
                 </h3>
                 <p className="text-brand-charcoal/90 text-sm sm:text-base leading-relaxed">
                   Per le cene in famiglia o tra amici proponiamo la nostra{' '}
                   <strong>Pizza al Metro</strong> (Margherita € 14,00 • Farcita € 18,00), i calzoni
-                  al forno e tanti fritti sfiziosi di rosticceria per iniziare al meglio:
+                  farciti cotti al forno e tanti fritti dorati di rosticceria per accompagnare la
+                  serata:
                 </p>
                 <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
                   {[
@@ -160,16 +162,16 @@ export const AboutSection: React.FC = () => {
                   ].map((item) => (
                     <li
                       key={item}
-                      className="flex items-center gap-2 px-3 py-2 rounded-xl bg-brand-crust-light text-brand-charcoal font-semibold text-xs sm:text-sm"
+                      className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-brand-olive-light/75 border border-brand-olive/20 text-brand-olive font-semibold text-xs sm:text-sm"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-brand-olive shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                      <CheckCircle2 className="w-4 h-4 text-brand-tomato shrink-0" strokeWidth={1.75} aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="pt-3 border-t border-brand-crust/15 flex items-center justify-between text-xs sm:text-sm">
+              <div className="pt-4 border-t border-brand-crust/15 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
                 <span className="font-medium text-brand-muted">
                   Aperti a pranzo (11:30–14:00) e cena (17:30–23:00)
                 </span>

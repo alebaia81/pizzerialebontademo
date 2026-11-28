@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset
+  
+  
+  
+  
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  
+  
+  
+  
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 >
   <url>
@@ -12,6 +20,11 @@
       <image:loc>https://alebaia81.github.io/pizzerialebontademo/images/forno-locale.avif</image:loc>
       <image:title>Bar Pizzeria Le Bontà - Forno a legna e sala a Caorso (PC)</image:title>
       <image:caption>Pizza sottile e croccante cotta nel forno a legna, Pizza al Metro e rosticceria in Via Roma 10/B a Caorso (PC).</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://alebaia81.github.io/pizzerialebontademo/images/pizza-classica.avif</image:loc>
+      <image:title>Pizza tonda sottile a forno a legna - Bar Pizzeria Le Bontà Caorso (PC)</image:title>
+      <image:caption>Pizza tonda sottile e croccante appena sfornata al piatto presso Bar Pizzeria Le Bontà a Caorso.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://alebaia81.github.io/pizzerialebontademo/images/pizza_metro.avif</image:loc>
