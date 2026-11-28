@@ -54,7 +54,7 @@ export const ContactMapSection: React.FC = () => {
             <div className="rounded-3xl bg-brand-cream border border-brand-crust/25 p-6 sm:p-8 shadow-sm">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-11 h-11 rounded-2xl bg-brand-olive text-white flex items-center justify-center shrink-0">
-                  <Clock className="w-5 h-5" aria-hidden="true" />
+                  <Clock className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
                 </div>
                 <div>
                   <h3 className="font-serif font-bold text-2xl text-brand-olive">
@@ -79,7 +79,7 @@ export const ContactMapSection: React.FC = () => {
               </dl>
 
               <div className="mt-4 pt-3 border-t border-brand-crust/20 flex items-center gap-2 text-xs text-brand-muted">
-                <CalendarCheck className="w-4 h-4 text-brand-olive shrink-0" aria-hidden="true" />
+                <CalendarCheck className="w-4 h-4 text-brand-olive shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <span>
                   Servizio continuato di prenotazione tavoli e ordini d’asporto via WhatsApp.
                 </span>
@@ -101,7 +101,7 @@ export const ContactMapSection: React.FC = () => {
                   className="flex items-center justify-between p-4 rounded-2xl bg-brand-tomato hover:bg-brand-tomato-dark text-white shadow-sm transition-colors group"
                 >
                   <div className="flex items-center gap-3">
-                    <MessageCircle className="w-6 h-6 shrink-0" aria-hidden="true" />
+                    <MessageCircle className="w-6 h-6 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                     <div>
                       <p className="text-xs uppercase tracking-wider font-semibold text-white/90">
                         Chat Diretta WhatsApp
@@ -122,7 +122,7 @@ export const ContactMapSection: React.FC = () => {
                   className="flex items-center justify-between p-4 rounded-2xl bg-brand-surface hover:bg-brand-cream border border-brand-crust/30 text-brand-charcoal transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <Phone className="w-6 h-6 text-brand-olive shrink-0" aria-hidden="true" />
+                    <Phone className="w-6 h-6 text-brand-olive shrink-0" strokeWidth={1.75} aria-hidden="true" />
                     <div>
                       <p className="text-xs uppercase tracking-wider font-semibold text-brand-muted">
                         Telefono Fisso Locale
@@ -141,13 +141,13 @@ export const ContactMapSection: React.FC = () => {
               {/* Address & Parking details */}
               <div className="pt-2 space-y-2 text-xs sm:text-sm text-brand-charcoal/90">
                 <div className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-brand-tomato shrink-0 mt-0.5" aria-hidden="true" />
+                  <MapPin className="w-4 h-4 text-brand-tomato shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
                   <span>
                     <strong>Indirizzo:</strong> {BUSINESS_INFO.address.full}
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Car className="w-4 h-4 text-brand-olive shrink-0 mt-0.5" aria-hidden="true" />
+                  <Car className="w-4 h-4 text-brand-olive shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
                   <span>
                     <strong>Parcheggio:</strong> Comodo parcheggio gratuito nelle immediate
                     adiacenze del locale.
@@ -156,6 +156,7 @@ export const ContactMapSection: React.FC = () => {
                 <div className="flex items-start gap-2.5">
                   <Accessibility
                     className="w-4 h-4 text-brand-olive shrink-0 mt-0.5"
+                    strokeWidth={1.75}
                     aria-hidden="true"
                   />
                   <span>
@@ -173,7 +174,7 @@ export const ContactMapSection: React.FC = () => {
               {/* Map Header Bar */}
               <div className="p-4 sm:p-5 bg-brand-surface border-b border-brand-crust/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <MapPin className="w-5 h-5 text-brand-tomato shrink-0" aria-hidden="true" />
+                  <MapPin className="w-5 h-5 text-brand-tomato shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   <div>
                     <p className="font-bold text-sm sm:text-base text-brand-charcoal">
                       {BUSINESS_INFO.name}
@@ -188,7 +189,7 @@ export const ContactMapSection: React.FC = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-olive hover:bg-brand-olive-dark text-white font-semibold text-xs sm:text-sm transition-colors"
                 >
-                  <Navigation className="w-4 h-4" aria-hidden="true" />
+                  <Navigation className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                   <span>Apri nel Navigatore Google Maps</span>
                 </a>
               </div>

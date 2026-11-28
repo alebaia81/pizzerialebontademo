@@ -1,15 +1,15 @@
 import React from 'react';
 import {
   Flame,
-  Leaf,
-  Sun,
-  HeartHandshake,
+  Wheat,
+  SunMedium,
+  PawPrint,
   MessageCircle,
   BookOpen,
   Clock,
   MapPin,
   Accessibility,
-  Sparkles,
+  Ticket,
 } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/menuData';
 
@@ -20,22 +20,22 @@ export const Hero: React.FC = () => {
     {
       icon: Flame,
       label: 'Forno a Legna',
-      detail: 'Pizza sottile e croccante',
+      detail: 'Pizza sottile, leggera e croccante',
     },
     {
-      icon: Leaf,
+      icon: Wheat,
       label: 'Impasti Speciali',
-      detail: 'Integrale, Senza Lattosio/Lievito',
+      detail: 'Integrale, senza lattosio e senza lievito',
     },
     {
-      icon: Sun,
+      icon: SunMedium,
       label: "Posti all'Aperto",
-      detail: 'Dehor esterno & Sala',
+      detail: 'Dehor esterno nella bella stagione',
     },
     {
-      icon: HeartHandshake,
+      icon: PawPrint,
       label: 'Pet Friendly',
-      detail: 'Cani sempre ammessi',
+      detail: "Cani ammessi nell'area esterna",
     },
     {
       icon: Accessibility,
@@ -47,7 +47,7 @@ export const Hero: React.FC = () => {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-brand-olive-light/60 via-brand-cream to-brand-cream pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24 border-b border-brand-crust/15"
+      className="relative overflow-hidden bg-gradient-to-b from-brand-olive-light/50 via-brand-cream to-brand-cream pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24 border-b border-brand-crust/15"
     >
       {/* Decorative warm background shapes */}
       <div
@@ -66,12 +66,12 @@ export const Hero: React.FC = () => {
             {/* Local Pill & Hours */}
             <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-surface border border-brand-crust/30 shadow-sm text-xs sm:text-sm font-medium text-brand-olive">
               <span className="inline-flex items-center gap-1.5 font-semibold text-brand-tomato">
-                <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <MapPin className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 Caorso (PC) • Via Roma 10/B
               </span>
               <span aria-hidden="true" className="text-brand-crust/40">|</span>
               <span className="inline-flex items-center gap-1 text-brand-charcoal">
-                <Clock className="w-3.5 h-3.5 text-brand-olive shrink-0" aria-hidden="true" />
+                <Clock className="w-3.5 h-3.5 text-brand-olive shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 Tutti i giorni: {BUSINESS_INFO.hours.lunch} e {BUSINESS_INFO.hours.dinner}
               </span>
             </div>
@@ -93,7 +93,7 @@ export const Hero: React.FC = () => {
             </p>
 
             {/* Primary & Secondary Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
               <a
                 href={BUSINESS_INFO.whatsappLinks.tableReservation}
                 target="_blank"
@@ -101,7 +101,7 @@ export const Hero: React.FC = () => {
                 className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-brand-tomato hover:bg-brand-tomato-dark text-white font-bold text-base sm:text-lg shadow-warm transition-all"
                 aria-label="Prenota un tavolo o ordina da asporto su WhatsApp al numero +39 348 3842953"
               >
-                <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <MessageCircle className="w-5 h-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <span>Prenota Tavolo su WhatsApp</span>
               </a>
 
@@ -109,18 +109,18 @@ export const Hero: React.FC = () => {
                 href="#menu"
                 className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-brand-surface hover:bg-brand-olive-light text-brand-olive border-2 border-brand-olive font-bold text-base sm:text-lg transition-all"
               >
-                <BookOpen className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <BookOpen className="w-5 h-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <span>Sfoglia il Menù (66 Voci)</span>
               </a>
             </div>
 
-            {/* Quick Promo Callout */}
-            <div className="p-4 rounded-2xl bg-brand-crust-light/90 border border-brand-crust/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-start sm:items-center gap-3">
-                <div className="p-2 rounded-xl bg-brand-olive text-brand-cream shrink-0 mt-0.5 sm:mt-0">
-                  <Sparkles className="w-4 h-4" aria-hidden="true" />
+            {/* Editorial Promo Callout (Ticket icon with thin stroke) */}
+            <div className="p-4 sm:p-5 rounded-2xl bg-brand-crust-light/90 border border-brand-crust/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+              <div className="flex items-start sm:items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-brand-olive/10 border border-brand-olive/25 text-brand-olive flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                  <Ticket className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
                 </div>
-                <div className="text-xs sm:text-sm text-brand-charcoal">
+                <div className="text-xs sm:text-sm text-brand-charcoal leading-relaxed">
                   <span className="font-bold text-brand-olive">Pizza al Metro</span> (Margherita{' '}
                   <strong>€ 14,00</strong> • Farcita <strong>€ 18,00</strong>) e{' '}
                   <span className="font-bold text-brand-tomato">Tessera Fedeltà</span>: ogni 10
@@ -137,25 +137,27 @@ export const Hero: React.FC = () => {
               </a>
             </div>
 
-            {/* Quick Feature Badges */}
-            <div className="pt-2">
+            {/* Breathable Editorial Strengths Grid (No truncation, full readability) */}
+            <div className="pt-3 border-t border-brand-crust/20">
               <p className="sr-only">Punti di forza della pizzeria:</p>
-              <ul className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2.5">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
                 {quickBadges.map((badge) => {
                   const IconComponent = badge.icon;
                   return (
                     <li
                       key={badge.label}
-                      className="flex items-center gap-2.5 p-2.5 rounded-xl bg-brand-surface border border-brand-crust/20 shadow-sm"
+                      className="flex items-start gap-3 py-1"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-brand-olive-light text-brand-olive flex items-center justify-center shrink-0">
-                        <IconComponent className="w-4 h-4" aria-hidden="true" />
+                      <div className="w-9 h-9 rounded-xl bg-brand-surface border border-brand-crust/25 text-brand-olive flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+                        <IconComponent className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                       </div>
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-brand-charcoal truncate">
+                      <div className="space-y-0.5">
+                        <p className="text-sm font-bold text-brand-charcoal leading-snug">
                           {badge.label}
                         </p>
-                        <p className="text-[11px] text-brand-muted truncate">{badge.detail}</p>
+                        <p className="text-xs text-brand-muted leading-snug">
+                          {badge.detail}
+                        </p>
                       </div>
                     </li>
                   );
@@ -184,7 +186,7 @@ export const Hero: React.FC = () => {
                 {/* Artistic Overlay Badge inside image */}
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal/85 via-brand-charcoal/20 to-transparent flex flex-col justify-end p-6 text-brand-cream">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-tomato text-white text-xs font-bold w-fit mb-2 shadow-sm">
-                    <Flame className="w-3.5 h-3.5" aria-hidden="true" />
+                    <Flame className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                     Cottura a Forno a Legna
                   </span>
                   <p className="font-serif font-bold text-2xl sm:text-3xl leading-tight">
@@ -200,7 +202,7 @@ export const Hero: React.FC = () => {
               <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-6 bg-brand-surface rounded-2xl p-4 border border-brand-crust/25 shadow-warm max-w-xs">
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-xl bg-brand-olive text-brand-cream flex items-center justify-center shrink-0">
-                    <Clock className="w-5 h-5" aria-hidden="true" />
+                    <Clock className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
                   </div>
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-brand-crust-dark">

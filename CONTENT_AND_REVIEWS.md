@@ -38,6 +38,6 @@ Recensioni verificate focalizzate su pizza al forno a legna, digeribilità, croc
 - **Forno a Legna:** Pizza sottile, leggera, croccante e ben farcita.
 - **Impasti Speciali & Pizza al Metro:** Impasto integrale, senza lattosio e senza lievito senza sovrapprezzo, oltre alla Pizza al Metro.
 - **Accessibilità Totale:** Ingresso, parcheggio e servizi accessibili in sedia a rotelle.
-- **Pet Friendly:** I cani sono i benvenuti.
+- **Pet Friendly (Area Esterna):** I cani sono i benvenuti nell'area esterna (dehor).
 - **Posti all'Aperto & Asporto:** Dehor esterno nella bella stagione e servizio da asporto veloce con tessera fedeltà.
 - **Ideale per Famiglie e Gruppi:** Ambiente raccolto e sereno in settimana, vivace la domenica sera.

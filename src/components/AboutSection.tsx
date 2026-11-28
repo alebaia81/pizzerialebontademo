@@ -1,10 +1,10 @@
 import React from 'react';
 import {
   Flame,
-  Utensils,
+  Wheat,
   Accessibility,
-  HeartHandshake,
-  Sun,
+  PawPrint,
+  SunMedium,
   Users,
   Info,
   CheckCircle2,
@@ -20,17 +20,17 @@ export const AboutSection: React.FC = () => {
   const renderIcon = (iconName: ServiceHighlight['iconName']) => {
     switch (iconName) {
       case 'flame':
-        return <Flame className="w-6 h-6" aria-hidden="true" />;
-      case 'utensils':
-        return <Utensils className="w-6 h-6" aria-hidden="true" />;
+        return <Flame className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />;
+      case 'wheat':
+        return <Wheat className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />;
       case 'accessibility':
-        return <Accessibility className="w-6 h-6" aria-hidden="true" />;
-      case 'dog':
-        return <HeartHandshake className="w-6 h-6" aria-hidden="true" />;
+        return <Accessibility className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />;
+      case 'paw':
+        return <PawPrint className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />;
       case 'sun':
-        return <Sun className="w-6 h-6" aria-hidden="true" />;
+        return <SunMedium className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />;
       case 'users':
-        return <Users className="w-6 h-6" aria-hidden="true" />;
+        return <Users className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />;
     }
   };
 
@@ -77,7 +77,7 @@ export const AboutSection: React.FC = () => {
               </picture>
               <div className="absolute top-4 left-4">
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-tomato text-white text-xs font-bold shadow-sm">
-                  <Flame className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Flame className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                   Forno a Legna &amp; Impasti
                 </span>
               </div>
@@ -99,7 +99,7 @@ export const AboutSection: React.FC = () => {
                       key={dough}
                       className="flex items-center gap-2 px-3 py-2 rounded-xl bg-brand-olive-light/70 text-brand-olive font-semibold text-xs sm:text-sm"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-brand-tomato shrink-0" aria-hidden="true" />
+                      <CheckCircle2 className="w-4 h-4 text-brand-tomato shrink-0" strokeWidth={1.75} aria-hidden="true" />
                       <span>{dough}</span>
                     </li>
                   ))}
@@ -136,7 +136,7 @@ export const AboutSection: React.FC = () => {
               </picture>
               <div className="absolute top-4 left-4">
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-olive text-white text-xs font-bold shadow-sm">
-                  <Ruler className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Ruler className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                   Pizza al Metro &amp; Sfizi
                 </span>
               </div>
@@ -162,7 +162,7 @@ export const AboutSection: React.FC = () => {
                       key={item}
                       className="flex items-center gap-2 px-3 py-2 rounded-xl bg-brand-crust-light text-brand-charcoal font-semibold text-xs sm:text-sm"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-brand-olive shrink-0" aria-hidden="true" />
+                      <CheckCircle2 className="w-4 h-4 text-brand-olive shrink-0" strokeWidth={1.75} aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -217,7 +217,7 @@ export const AboutSection: React.FC = () => {
         <div className="rounded-3xl bg-brand-olive text-brand-cream p-6 sm:p-8 shadow-warm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="flex items-start gap-4 max-w-3xl">
             <div className="w-12 h-12 rounded-2xl bg-brand-cream/15 text-brand-cream flex items-center justify-center shrink-0 mt-0.5">
-              <Info className="w-6 h-6" aria-hidden="true" />
+              <Info className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
@@ -245,7 +245,7 @@ export const AboutSection: React.FC = () => {
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-brand-tomato hover:bg-brand-tomato-dark text-white font-bold text-sm sm:text-base shadow-sm shrink-0 w-full lg:w-auto transition-colors"
           >
-            <MessageCircle className="w-5 h-5" aria-hidden="true" />
+            <MessageCircle className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
             <span>Prenota Ora su WhatsApp</span>
           </a>
         </div>

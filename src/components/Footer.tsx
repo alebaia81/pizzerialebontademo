@@ -53,7 +53,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
             </p>
 
             <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-olive/40 border border-brand-olive text-xs text-brand-cream">
-              <Flame className="w-4 h-4 text-brand-tomato shrink-0" aria-hidden="true" />
+              <Flame className="w-4 h-4 text-brand-tomato shrink-0" strokeWidth={1.75} aria-hidden="true" />
               <span>Tessera Fedeltà Asporto: Ogni 10 pizze, 1 Margherita in omaggio!</span>
             </div>
           </div>
@@ -95,11 +95,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
             <h3 className="font-serif font-bold text-xl text-white">Contatti &amp; Orari Ufficiali</h3>
             <ul className="space-y-2.5 text-sm text-brand-cream/90">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-brand-tomato shrink-0 mt-1" aria-hidden="true" />
+                <MapPin className="w-4 h-4 text-brand-tomato shrink-0 mt-1" strokeWidth={1.75} aria-hidden="true" />
                 <span>{BUSINESS_INFO.address.full}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Clock className="w-4 h-4 text-brand-tomato shrink-0 mt-1" aria-hidden="true" />
+                <Clock className="w-4 h-4 text-brand-tomato shrink-0 mt-1" strokeWidth={1.75} aria-hidden="true" />
                 <div>
                   <p className="font-semibold text-white">Aperto tutti i giorni (anche festivi):</p>
                   <p>
@@ -109,7 +109,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
                 </div>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-brand-tomato shrink-0" aria-hidden="true" />
+                <Phone className="w-4 h-4 text-brand-tomato shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <a
                   href={BUSINESS_INFO.contacts.landlineHref}
                   className="hover:text-white underline underline-offset-4"
@@ -118,7 +118,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <MessageCircle className="w-4 h-4 text-brand-tomato shrink-0" aria-hidden="true" />
+                <MessageCircle className="w-4 h-4 text-brand-tomato shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <a
                   href={BUSINESS_INFO.whatsappLinks.tableReservation}
                   target="_blank"
@@ -150,7 +150,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
               onClick={() => onOpenModal('privacy')}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-surface/10 hover:bg-brand-surface/20 text-white font-semibold transition-colors"
             >
-              <ShieldCheck className="w-4 h-4 text-brand-tomato" aria-hidden="true" />
+              <ShieldCheck className="w-4 h-4 text-brand-tomato" strokeWidth={1.75} aria-hidden="true" />
               <span>Privacy &amp; Cookie Policy</span>
             </button>
 
@@ -159,7 +159,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
               onClick={() => onOpenModal('ai-act')}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-surface/10 hover:bg-brand-surface/20 text-white font-semibold transition-colors"
             >
-              <Cpu className="w-4 h-4 text-brand-tomato" aria-hidden="true" />
+              <Cpu className="w-4 h-4 text-brand-tomato" strokeWidth={1.75} aria-hidden="true" />
               <span>Trasparenza EU AI Act</span>
             </button>
 
@@ -168,7 +168,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
               aria-label="Torna all'inizio della pagina"
               className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-brand-cream/25 hover:bg-brand-surface/10 text-brand-cream transition-colors"
             >
-              <ArrowUp className="w-4 h-4" aria-hidden="true" />
+              <ArrowUp className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
               <span>Torna su</span>
             </a>
           </div>

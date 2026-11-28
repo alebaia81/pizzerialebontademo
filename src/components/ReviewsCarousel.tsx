@@ -85,7 +85,7 @@ export const ReviewsCarousel: React.FC = () => {
             {/* Top Bar: Tag + Stars */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-olive-light text-brand-olive text-xs sm:text-sm font-bold">
-                <CheckCircle className="w-4 h-4 text-brand-tomato" aria-hidden="true" />
+                <CheckCircle className="w-4 h-4 text-brand-tomato" strokeWidth={1.75} aria-hidden="true" />
                 {currentReview.highlightTag}
               </span>
 
@@ -97,6 +97,7 @@ export const ReviewsCarousel: React.FC = () => {
                   <Star
                     key={idx}
                     className="w-5 h-5 fill-brand-tomato text-brand-tomato"
+                    strokeWidth={1.75}
                     aria-hidden="true"
                   />
                 ))}
@@ -108,6 +109,7 @@ export const ReviewsCarousel: React.FC = () => {
             <div aria-live="polite" className="relative py-2">
               <Quote
                 className="w-10 h-10 text-brand-crust/20 mb-2"
+                strokeWidth={1.75}
                 aria-hidden="true"
               />
               <blockquote className="font-serif text-2xl sm:text-3xl lg:text-4xl text-brand-charcoal leading-relaxed">
@@ -134,7 +136,7 @@ export const ReviewsCarousel: React.FC = () => {
                   className="p-2.5 rounded-xl border border-brand-crust/30 bg-brand-cream hover:bg-brand-olive hover:text-white text-brand-charcoal transition-colors"
                   aria-label="Recensione precedente"
                 >
-                  <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+                  <ChevronLeft className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
                 </button>
 
                 <div className="flex items-center gap-2" role="tablist" aria-label="Seleziona recensione">
@@ -164,7 +166,7 @@ export const ReviewsCarousel: React.FC = () => {
                   className="p-2.5 rounded-xl border border-brand-crust/30 bg-brand-cream hover:bg-brand-olive hover:text-white text-brand-charcoal transition-colors"
                   aria-label="Recensione successiva"
                 >
-                  <ChevronRight className="w-5 h-5" aria-hidden="true" />
+                  <ChevronRight className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -215,7 +217,7 @@ export const ReviewsCarousel: React.FC = () => {
             className="inline-flex items-center gap-2 text-sm font-semibold text-brand-olive hover:text-brand-tomato underline underline-offset-4 transition-colors"
           >
             <span>Leggi tutte le recensioni sulla scheda Google Maps</span>
-            <ExternalLink className="w-4 h-4" aria-hidden="true" />
+            <ExternalLink className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
           </a>
         </div>
       </div>

@@ -54,7 +54,7 @@ export const Navbar: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between text-xs text-brand-charcoal/90">
           <div className="flex items-center gap-4">
             <span className="inline-flex items-center gap-1.5 font-medium text-brand-olive">
-              <Flame className="w-3.5 h-3.5 text-brand-tomato" aria-hidden="true" />
+              <Flame className="w-3.5 h-3.5 text-brand-tomato" strokeWidth={1.75} aria-hidden="true" />
               Pizza Sottile a Forno a Legna, Impasti Speciali &amp; Pizza al Metro
             </span>
             <span aria-hidden="true" className="text-brand-crust/40">•</span>
@@ -69,7 +69,7 @@ export const Navbar: React.FC = () => {
               href={BUSINESS_INFO.contacts.landlineHref}
               className="inline-flex items-center gap-1 font-semibold text-brand-olive hover:text-brand-tomato transition-colors"
             >
-              <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+              <Phone className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
               Tel. {BUSINESS_INFO.contacts.landlineDisplay}
             </a>
           </div>
@@ -127,7 +127,7 @@ export const Navbar: React.FC = () => {
               className="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-brand-crust/40 text-sm font-semibold text-brand-charcoal hover:bg-brand-crust-light transition-colors"
               aria-label={`Chiama il numero fisso ${BUSINESS_INFO.contacts.landlineDisplay}`}
             >
-              <Phone className="w-4 h-4 text-brand-olive" aria-hidden="true" />
+              <Phone className="w-4 h-4 text-brand-olive" strokeWidth={1.75} aria-hidden="true" />
               <span>{BUSINESS_INFO.contacts.landlineDisplay}</span>
             </a>
 
@@ -138,7 +138,7 @@ export const Navbar: React.FC = () => {
               className="inline-flex items-center gap-2 px-4 lg:px-5 py-2.5 rounded-xl bg-brand-tomato hover:bg-brand-tomato-dark text-white font-semibold text-sm lg:text-base shadow-sm transition-all"
               aria-label="Prenota un tavolo su WhatsApp (si apre in una nuova finestra)"
             >
-              <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
               <span>Prenota su WhatsApp</span>
             </a>
           </div>
@@ -152,7 +152,7 @@ export const Navbar: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-tomato hover:bg-brand-tomato-dark text-white font-semibold text-xs sm:text-sm shadow-sm"
               aria-label="Prenota su WhatsApp"
             >
-              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <MessageCircle className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
               <span>Prenota</span>
             </a>
 
@@ -165,9 +165,9 @@ export const Navbar: React.FC = () => {
               aria-label={isMobileMenuOpen ? 'Chiudi menù di navigazione' : 'Apri menù di navigazione'}
             >
               {isMobileMenuOpen ? (
-                <X className="w-6 h-6 text-brand-olive" aria-hidden="true" />
+                <X className="w-6 h-6 text-brand-olive" strokeWidth={1.75} aria-hidden="true" />
               ) : (
-                <Menu className="w-6 h-6 text-brand-olive" aria-hidden="true" />
+                <Menu className="w-6 h-6 text-brand-olive" strokeWidth={1.75} aria-hidden="true" />
               )}
             </button>
           </div>
@@ -210,7 +210,7 @@ export const Navbar: React.FC = () => {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-tomato hover:bg-brand-tomato-dark text-white font-semibold text-sm shadow-sm"
               >
-                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <MessageCircle className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                 <span>Prenota su WhatsApp</span>
               </a>
 
@@ -219,7 +219,7 @@ export const Navbar: React.FC = () => {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-brand-crust/40 bg-brand-cream text-brand-charcoal font-semibold text-sm"
               >
-                <Phone className="w-4 h-4 text-brand-olive" aria-hidden="true" />
+                <Phone className="w-4 h-4 text-brand-olive" strokeWidth={1.75} aria-hidden="true" />
                 <span>Chiama {BUSINESS_INFO.contacts.landlineDisplay}</span>
               </a>
             </div>

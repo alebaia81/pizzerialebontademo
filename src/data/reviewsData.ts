@@ -42,7 +42,7 @@ export interface ServiceHighlight {
   id: string;
   title: string;
   description: string;
-  iconName: 'flame' | 'utensils' | 'accessibility' | 'dog' | 'sun' | 'users';
+  iconName: 'flame' | 'wheat' | 'accessibility' | 'paw' | 'sun' | 'users';
   badgeText: string;
 }
 
@@ -51,33 +51,17 @@ export const SERVICE_HIGHLIGHTS: ServiceHighlight[] = [
     id: 'forno-a-legna',
     title: 'Forno a Legna',
     description:
-      'Pizza sottile, croccante e ben farcita, cotta su pietra nel forno a legna. Disponibili senza sovrapprezzo anche gli impasti Integrale, Senza Lattosio e Senza Lievito.',
+      'Pizza sottile, croccante e ben farcita, cotta su pietra nel forno a legna per garantire fragranza autentica e leggerezza ad ogni trancio.',
     iconName: 'flame',
-    badgeText: 'Alta digeribilità',
+    badgeText: 'Cottura a Legna',
   },
   {
-    id: 'rosticceria-e-calzoni',
-    title: 'Calzoni & Rosticceria',
+    id: 'impasti-speciali',
+    title: 'Impasti Speciali Senza Sovrapprezzo',
     description:
-      'Oltre alle 54 pizze classiche, farcite e di mare, sforniamo calzoni filanti e sfizi di rosticceria dorati e croccanti (calamari fritti, olive ascolane, mozzarelline e patatine).',
-    iconName: 'utensils',
-    badgeText: '66 Voci a Listino',
-  },
-  {
-    id: 'accessibilita-totale',
-    title: 'Accessibilità Sedia a Rotelle',
-    description:
-      'Nessuna barriera architettonica: ingresso a raso, comodo parcheggio adiacente, sala interna e servizi igienici completamente accessibili in sedia a rotelle.',
-    iconName: 'accessibility',
-    badgeText: '100% Accessibile',
-  },
-  {
-    id: 'pet-friendly',
-    title: 'Locale Pet Friendly',
-    description:
-      'Gli amici a quattro zampe sono sempre i benvenuti! Puoi gustare la tua pizza in tranquillità insieme al tuo cane sia in sala sia nei posti all’aperto.',
-    iconName: 'dog',
-    badgeText: 'Cani ammessi',
+      'Ogni pizza del listino può essere richiesta allo stesso prezzo anche con impasto Integrale, Senza Lattosio o Senza Lievito.',
+    iconName: 'wheat',
+    badgeText: 'Alta Digeribilità',
   },
   {
     id: 'dehor-e-asporto',
@@ -88,10 +72,26 @@ export const SERVICE_HIGHLIGHTS: ServiceHighlight[] = [
     badgeText: 'Dehor & Takeaway',
   },
   {
+    id: 'pet-friendly',
+    title: "Pet Friendly nell'Area Esterna",
+    description:
+      "Gli amici a quattro zampe sono i benvenuti nella nostra area esterna (dehor), dove puoi gustare la tua pizza all'aperto in tutta tranquillità insieme al tuo cane.",
+    iconName: 'paw',
+    badgeText: 'Cani Area Esterna',
+  },
+  {
+    id: 'accessibilita-totale',
+    title: 'Senza Barriere Architettoniche',
+    description:
+      'Ingresso a raso, comodo parcheggio adiacente, sala e servizi igienici completamente accessibili in sedia a rotelle.',
+    iconName: 'accessibility',
+    badgeText: '100% Accessibile',
+  },
+  {
     id: 'famiglie-e-gruppi',
     title: 'Ideale per Famiglie e Compagnie',
     description:
-      'Ambiente raccolto, pulito e cordiale. Perfetto anche per gruppi con la nostra Pizza al Metro (€ 14 Margherita / € 18 Farcita).',
+      'Ambiente raccolto, pulito e cordiale. Perfetto anche per gruppi con la nostra Pizza al Metro (€ 14 Margherita / € 18 Farcita), i calzoni e la rosticceria.',
     iconName: 'users',
     badgeText: 'Pizza al Metro',
   },

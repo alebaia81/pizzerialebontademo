@@ -38,7 +38,7 @@ Palette estratta dal logo ufficiale ("Pizzeria Le Bontà"):
    - **Forno a Legna & Impasti Speciali:** Pizza sottile, croccante e ben farcita cotta nel forno a legna, disponibile senza sovrapprezzo anche con impasto Integrale, Senza Lattosio e Senza Lievito.
    - **Pizza al Metro, Calzoni & Rosticceria:** Formato Pizza al Metro ideale da condividere, calzoni farciti al forno e sfizi di rosticceria dorati e croccanti.
    - **Atmosfera & Servizi:** Ambiente raccolto e tranquillo ideale per famiglie e gruppi, consumo sul posto, servizio d'asporto con tessera fedeltà e dehor/posti all'aperto.
-   - **Accessibilità & Comfort:** Ingresso, parcheggio e servizi igienici completamente accessibili in sedia a rotelle. Cani ammessi.
+   - **Accessibilità & Comfort:** Ingresso, parcheggio e servizi igienici completamente accessibili in sedia a rotelle. Cani ammessi nell'area esterna (dehor).
    - **Affluenza (Consiglio smart per i clienti):** Tranquillo nei giorni feriali e a pranzo; più vivace la domenica sera (consigliata prenotazione).
 4. **Menù Digitale Interattivo:**
    - Dati caricati da `src/data/menuData.ts` (generato da `MENU_DATA.md`).

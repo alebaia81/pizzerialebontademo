@@ -60,7 +60,7 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="space-y-1 text-xs sm:text-sm">
               <p className="font-bold text-white flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-brand-tomato shrink-0" aria-hidden="true" />
+                <ShieldCheck className="w-4 h-4 text-brand-tomato shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <span>Rispetto della tua Privacy (Zero Cookie di Profilazione)</span>
               </p>
               <p className="text-brand-cream/85 leading-relaxed">
@@ -91,7 +91,7 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
               onClick={handleDismissBanner}
               className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-tomato hover:bg-brand-tomato-dark text-white font-bold text-xs sm:text-sm shrink-0 w-full sm:w-auto transition-colors"
             >
-              <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+              <CheckCircle2 className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
               <span>Ho capito</span>
             </button>
           </div>
@@ -115,9 +115,9 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-brand-olive text-white flex items-center justify-center shrink-0">
                   {activeModal === 'privacy' ? (
-                    <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+                    <ShieldCheck className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
                   ) : (
-                    <Cpu className="w-5 h-5" aria-hidden="true" />
+                    <Cpu className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
                   )}
                 </div>
                 <div>
@@ -142,7 +142,7 @@ export const LegalModals: React.FC<LegalModalsProps> = ({
                 className="p-2 rounded-xl border border-brand-crust/30 text-brand-charcoal hover:bg-brand-olive-light transition-colors"
                 aria-label="Chiudi finestra modale"
               >
-                <X className="w-5 h-5" aria-hidden="true" />
+                <X className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
               </button>
             </div>
 
