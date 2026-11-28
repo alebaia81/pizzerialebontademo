@@ -10,7 +10,6 @@ import {
   MapPin,
   Accessibility,
   Ticket,
-  Ruler,
 } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/menuData';
 
@@ -48,23 +47,23 @@ export const Hero: React.FC = () => {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-brand-olive-light/50 via-brand-cream to-brand-cream pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24 border-b border-brand-crust/15"
+      className="relative overflow-hidden bg-gradient-to-b from-brand-olive-light/45 via-brand-cream to-brand-cream border-b border-brand-crust/20"
     >
       {/* Decorative warm background shapes */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-crust/10 blur-3xl"
+        className="pointer-events-none absolute -top-24 -right-24 w-[28rem] h-[28rem] rounded-full bg-brand-crust/10 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-brand-olive/10 blur-3xl"
+        className="pointer-events-none absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-brand-olive/10 blur-3xl"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        {/* Main 2-Column Hero Area with generous desktop gap */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-16 items-center">
-          {/* Left Column: Text & CTAs */}
-          <div className="lg:col-span-7 space-y-6">
+      {/* Upper Hero Area: Asymmetric 42% Text (Left) / 58% Large Visual Collage (Right) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-20 relative">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-14 items-center">
+          {/* Left Column (5 cols ~ 42-45%): Compact, balanced editorial typography & CTAs */}
+          <div className="lg:col-span-5 space-y-6">
             {/* Local Pill & Hours */}
             <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-surface border border-brand-crust/30 shadow-sm text-xs sm:text-sm font-medium text-brand-olive">
               <span className="inline-flex items-center gap-1.5 font-semibold text-brand-tomato">
@@ -74,20 +73,20 @@ export const Hero: React.FC = () => {
               <span aria-hidden="true" className="text-brand-crust/40">|</span>
               <span className="inline-flex items-center gap-1 text-brand-charcoal">
                 <Clock className="w-3.5 h-3.5 text-brand-olive shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                Tutti i giorni: {BUSINESS_INFO.hours.lunch} e {BUSINESS_INFO.hours.dinner}
+                {BUSINESS_INFO.hours.lunch} e {BUSINESS_INFO.hours.dinner}
               </span>
             </div>
 
             {/* Main Headline */}
             <h1
               id="hero-heading"
-              className="font-serif font-bold text-4xl sm:text-5xl lg:text-6xl text-brand-olive tracking-tight leading-[1.12]"
+              className="font-serif font-bold text-4xl sm:text-5xl xl:text-[3.4rem] text-brand-olive tracking-tight leading-[1.1]"
             >
               Pizza sottile e croccante cotta a forno a legna, impasti speciali e Pizza al Metro.
             </h1>
 
             {/* Subtitle with aligned numeric breakdown */}
-            <p className="text-base sm:text-lg lg:text-xl text-brand-charcoal/90 leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-brand-charcoal/90 leading-relaxed">
               Nel cuore di <strong>Caorso</strong>, un ambiente familiare, accogliente e senza
               formalità dove gustare{' '}
               <strong>
@@ -99,12 +98,12 @@ export const Hero: React.FC = () => {
             </p>
 
             {/* Primary & Secondary Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center lg:items-stretch xl:items-center gap-3 pt-1">
               <a
                 href={BUSINESS_INFO.whatsappLinks.tableReservation}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-brand-tomato hover:bg-brand-tomato-dark text-white font-bold text-base sm:text-lg shadow-warm transition-all"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-brand-tomato hover:bg-brand-tomato-dark text-white font-bold text-base shadow-warm transition-all"
                 aria-label="Prenota un tavolo o ordina da asporto su WhatsApp al numero +39 348 3842953"
               >
                 <MessageCircle className="w-5 h-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
@@ -113,20 +112,20 @@ export const Hero: React.FC = () => {
 
               <a
                 href="#menu"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-brand-surface hover:bg-brand-olive-light text-brand-olive border-2 border-brand-olive font-bold text-base sm:text-lg transition-all"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-brand-surface hover:bg-brand-olive-light text-brand-olive border-2 border-brand-olive font-bold text-base transition-all"
               >
                 <BookOpen className="w-5 h-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <span>Sfoglia il Menù (68 Voci)</span>
               </a>
             </div>
 
-            {/* Editorial Promo Callout (Ticket icon with thin stroke) */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-brand-crust-light/90 border border-brand-crust/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
-              <div className="flex items-start sm:items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-brand-olive/10 border border-brand-olive/25 text-brand-olive flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
-                  <Ticket className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+            {/* Compact Editorial Promo Callout */}
+            <div className="p-4 rounded-2xl bg-brand-crust-light/90 border border-brand-crust/30 flex items-center justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <div className="w-9 h-9 rounded-xl bg-brand-olive/10 border border-brand-olive/25 text-brand-olive flex items-center justify-center shrink-0 mt-0.5">
+                  <Ticket className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                 </div>
-                <div className="text-xs sm:text-sm text-brand-charcoal leading-relaxed">
+                <div className="text-xs sm:text-sm text-brand-charcoal leading-snug">
                   <span className="font-bold text-brand-olive">Pizza al Metro</span> (Margherita{' '}
                   <strong>€ 14,00</strong> • Farcita <strong>€ 18,00</strong>) e{' '}
                   <span className="font-bold text-brand-tomato">Tessera Fedeltà</span>: ogni 10
@@ -139,68 +138,50 @@ export const Hero: React.FC = () => {
                 rel="noopener noreferrer"
                 className="text-xs sm:text-sm font-bold text-brand-tomato hover:text-brand-tomato-dark underline underline-offset-4 shrink-0"
               >
-                Ordina Asporto →
+                Asporto →
               </a>
             </div>
           </div>
 
-          {/* Right Column: Clean Dual-Image Editorial Showcase (No overlapping badges/cards) */}
-          <div className="lg:col-span-5">
-            <div className="mx-auto max-w-lg lg:max-w-none space-y-4">
-              {/* Image 1: Clean Wood-Fired Oven Photo */}
-              <figure className="rounded-3xl overflow-hidden bg-brand-surface border-2 border-brand-crust/25 shadow-warm-lg">
-                <div className="aspect-[16/10] w-full overflow-hidden bg-brand-olive">
-                  <picture className="w-full h-full block">
-                    <source srcSet={`${baseUrl}images/forno-locale.avif`} type="image/avif" />
-                    <img
-                      src={`${baseUrl}images/forno-locale.avif`}
-                      alt="Il forno a legna tradizionale di Bar Pizzeria Le Bontà a Caorso"
-                      width={640}
-                      height={400}
-                      fetchPriority="high"
-                      className="w-full h-full object-cover"
-                    />
-                  </picture>
-                </div>
-                <figcaption className="px-4 py-3 bg-brand-surface flex items-center justify-between gap-2 text-xs sm:text-sm">
-                  <span className="inline-flex items-center gap-1.5 font-bold text-brand-olive">
-                    <Flame className="w-4 h-4 text-brand-tomato shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                    Il nostro Forno a Legna
-                  </span>
-                  <span className="text-brand-muted font-medium">Sfoglia sottile e croccante</span>
-                </figcaption>
-              </figure>
+          {/* Right Column (7 cols ~ 58%): Imposing Staggered Dual-Image Collage (Zero Overlays) */}
+          <div className="lg:col-span-7">
+            <div className="relative w-full lg:min-h-[580px] xl:min-h-[620px] flex flex-col justify-between gap-6 lg:gap-0">
+              {/* Top-Left Photo (La Tradizione): Large Wood-Fired Oven & Counter */}
+              <div className="w-full lg:w-[80%] h-[280px] sm:h-[360px] lg:h-[400px] xl:h-[420px] rounded-3xl overflow-hidden border-4 border-brand-surface shadow-warm-lg bg-brand-olive transition-transform duration-500 hover:scale-[1.01]">
+                <picture className="w-full h-full block">
+                  <source srcSet={`${baseUrl}images/forno-locale.avif`} type="image/avif" />
+                  <img
+                    src={`${baseUrl}images/forno-locale.avif`}
+                    alt="Il forno a legna acceso e il bancone artigianale di Bar Pizzeria Le Bontà a Caorso"
+                    width={800}
+                    height={520}
+                    fetchPriority="high"
+                    className="w-full h-full object-cover"
+                  />
+                </picture>
+              </div>
 
-              {/* Image 2: Spectacular Pizza al Metro Photo on Rustic Table */}
-              <figure className="rounded-3xl overflow-hidden bg-brand-surface border-2 border-brand-crust/25 shadow-warm-lg">
-                <div className="aspect-[16/10] w-full overflow-hidden bg-brand-crust-dark">
-                  <picture className="w-full h-full block">
-                    <source srcSet={`${baseUrl}images/pizza_metro.avif`} type="image/avif" />
-                    <img
-                      src={`${baseUrl}images/pizza_metro.avif`}
-                      alt="Pizza al Metro servita su tagliere in legno presso Pizzeria Le Bontà Caorso"
-                      width={640}
-                      height={400}
-                      className="w-full h-full object-cover"
-                    />
-                  </picture>
-                </div>
-                <figcaption className="px-4 py-3 bg-brand-surface flex items-center justify-between gap-2 text-xs sm:text-sm">
-                  <span className="inline-flex items-center gap-1.5 font-bold text-brand-olive">
-                    <Ruler className="w-4 h-4 text-brand-tomato shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                    Specialità Pizza al Metro
-                  </span>
-                  <span className="font-bold text-brand-tomato">
-                    Margherita € 14 • Farcita € 18
-                  </span>
-                </figcaption>
-              </figure>
+              {/* Bottom-Right Staggered Photo (Il Prodotto): Close-up Pizza al Metro on Rustic Table */}
+              <div className="w-full lg:w-[76%] lg:ml-auto lg:-mt-28 xl:-mt-32 relative z-10 h-[280px] sm:h-[360px] lg:h-[380px] xl:h-[400px] rounded-3xl overflow-hidden border-4 sm:border-[6px] border-brand-cream shadow-2xl bg-brand-crust-dark transition-transform duration-500 hover:-translate-y-1">
+                <picture className="w-full h-full block">
+                  <source srcSet={`${baseUrl}images/pizza_metro.avif`} type="image/avif" />
+                  <img
+                    src={`${baseUrl}images/pizza_metro.avif`}
+                    alt="Pizza al Metro calda e farcita servita su tavolo rustico in legno presso Pizzeria Le Bontà Caorso"
+                    width={800}
+                    height={520}
+                    className="w-full h-full object-cover"
+                  />
+                </picture>
+              </div>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Bottom Full-Width Balanced 5-Column Strengths Grid */}
-        <div className="mt-12 sm:mt-14 lg:mt-16 pt-8 border-t border-brand-crust/20">
+      {/* Integrated Full-Width Strengths Band Below Hero on Slightly Contrasting Warm Background */}
+      <div className="w-full bg-brand-olive-light/70 border-t border-brand-crust/20 py-7 sm:py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="sr-only">Punti di forza della pizzeria:</p>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
             {quickBadges.map((badge) => {
@@ -208,9 +189,9 @@ export const Hero: React.FC = () => {
               return (
                 <li
                   key={badge.label}
-                  className="flex items-start gap-3.5 p-4 rounded-2xl bg-brand-surface/90 border border-brand-crust/20 shadow-sm"
+                  className="flex items-start gap-3.5 p-4 rounded-2xl bg-brand-surface border border-brand-crust/20 shadow-sm"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-brand-olive-light/80 border border-brand-olive/20 text-brand-olive flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-xl bg-brand-cream border border-brand-crust/25 text-brand-olive flex items-center justify-center shrink-0">
                     <IconComponent className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
                   </div>
                   <div className="space-y-0.5">
