@@ -25,8 +25,8 @@ export const Navbar: React.FC = () => {
   }, [isMobileMenuOpen]);
 
   const navLinks = [
-    { href: '#chi-siamo', label: 'La Cucina' },
-    { href: '#menu', label: 'Menù' },
+    { href: '#chi-siamo', label: 'Il Forno a Legna' },
+    { href: '#menu', label: 'Menù Pizze' },
     { href: '#recensioni', label: 'Recensioni' },
     { href: '#dove-siamo', label: 'Orari e Dove Siamo' },
   ];
@@ -55,7 +55,7 @@ export const Navbar: React.FC = () => {
           <div className="flex items-center gap-4">
             <span className="inline-flex items-center gap-1.5 font-medium text-brand-olive">
               <Flame className="w-3.5 h-3.5 text-brand-tomato" aria-hidden="true" />
-              Forno a Legna &amp; Cucina Tipica Piacentina
+              Pizza Sottile a Forno a Legna, Impasti Speciali &amp; Pizza al Metro
             </span>
             <span aria-hidden="true" className="text-brand-crust/40">•</span>
             <span>{BUSINESS_INFO.address.full}</span>
@@ -82,14 +82,14 @@ export const Navbar: React.FC = () => {
           <a
             href="#"
             className="group flex items-center gap-3 rounded-xl p-1 -ml-1 focus:outline-none"
-            aria-label="Bar Pizzeria Trattoria Le Bontà - Torna all'inizio della pagina"
+            aria-label="Bar Pizzeria Le Bontà - Torna all'inizio della pagina"
           >
             <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-brand-crust bg-brand-cream flex items-center justify-center shrink-0 shadow-sm group-hover:border-brand-tomato transition-colors">
               <picture className="w-full h-full flex items-center justify-center">
                 <source srcSet={`${baseUrl}images/logo-lebonta.avif`} type="image/avif" />
                 <img
                   src={`${baseUrl}images/logo-lebonta.avif`}
-                  alt="Logo ufficiale Bar Pizzeria Trattoria Le Bontà Caorso"
+                  alt="Logo ufficiale Bar Pizzeria Le Bontà Caorso"
                   width={56}
                   height={56}
                   className="w-full h-full object-contain"
@@ -99,7 +99,7 @@ export const Navbar: React.FC = () => {
 
             <div className="flex flex-col">
               <span className="text-[11px] uppercase tracking-widest font-semibold text-brand-crust-dark">
-                Bar • Pizzeria • Trattoria
+                Bar • Pizzeria • Forno a Legna
               </span>
               <span className="font-serif font-bold text-2xl sm:text-3xl text-brand-olive leading-none tracking-tight">
                 Le Bontà

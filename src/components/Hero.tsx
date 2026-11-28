@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   Flame,
-  Utensils,
+  Leaf,
   Sun,
   HeartHandshake,
   MessageCircle,
@@ -23,9 +23,9 @@ export const Hero: React.FC = () => {
       detail: 'Pizza sottile e croccante',
     },
     {
-      icon: Utensils,
-      label: 'Cucina Tradizionale',
-      detail: 'Specialità piacentine',
+      icon: Leaf,
+      label: 'Impasti Speciali',
+      detail: 'Integrale, Senza Lattosio/Lievito',
     },
     {
       icon: Sun,
@@ -81,15 +81,15 @@ export const Hero: React.FC = () => {
               id="hero-heading"
               className="font-serif font-bold text-4xl sm:text-5xl lg:text-6xl text-brand-olive tracking-tight leading-[1.12]"
             >
-              Pizza sottile cotta a forno a legna e piatti della tradizione piacentina.
+              Pizza sottile e croccante cotta a forno a legna, impasti speciali e Pizza al Metro.
             </h1>
 
             {/* Subtitle */}
             <p className="text-base sm:text-lg lg:text-xl text-brand-charcoal/90 leading-relaxed max-w-2xl">
               Nel cuore di <strong>Caorso</strong>, un ambiente familiare, accogliente e senza
-              formalità dove gustare pizze leggere e ben farcite — anche con impasto{' '}
+              formalità dove gustare 54 pizze leggere e ben farcite — anche con impasto{' '}
               <strong className="text-brand-olive">integrale, senza lattosio o senza lievito</strong>{' '}
-              senza sovrapprezzo — insieme ai grandi classici caserecci della nostra trattoria.
+              senza sovrapprezzo — insieme a calzoni filanti, Pizza al Metro e sfizi di rosticceria.
             </p>
 
             {/* Primary & Secondary Buttons */}
@@ -139,7 +139,7 @@ export const Hero: React.FC = () => {
 
             {/* Quick Feature Badges */}
             <div className="pt-2">
-              <p className="sr-only">Punti di forza del locale:</p>
+              <p className="sr-only">Punti di forza della pizzeria:</p>
               <ul className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2.5">
                 {quickBadges.map((badge) => {
                   const IconComponent = badge.icon;
@@ -164,7 +164,7 @@ export const Hero: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Visual Showcase with AVIF + SVG Fallback */}
+          {/* Right Column: Visual Showcase with AVIF */}
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-lg lg:max-w-none">
               {/* Main Image Frame */}
@@ -173,7 +173,7 @@ export const Hero: React.FC = () => {
                   <source srcSet={`${baseUrl}images/forno-locale.avif`} type="image/avif" />
                   <img
                     src={`${baseUrl}images/forno-locale.avif`}
-                    alt="Forno a legna e sala interna di Bar Pizzeria Trattoria Le Bontà a Caorso"
+                    alt="Forno a legna e sala interna di Bar Pizzeria Le Bontà a Caorso"
                     width={640}
                     height={480}
                     fetchPriority="high"
@@ -185,10 +185,10 @@ export const Hero: React.FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal/85 via-brand-charcoal/20 to-transparent flex flex-col justify-end p-6 text-brand-cream">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-tomato text-white text-xs font-bold w-fit mb-2 shadow-sm">
                     <Flame className="w-3.5 h-3.5" aria-hidden="true" />
-                    Cottura Tradizionale a Legna
+                    Cottura a Forno a Legna
                   </span>
                   <p className="font-serif font-bold text-2xl sm:text-3xl leading-tight">
-                    Croccantezza autentica, ingredienti genuini e sapori di casa.
+                    Croccantezza autentica, impasti leggeri e farciture generose.
                   </p>
                   <p className="text-xs sm:text-sm text-brand-cream/90 mt-1">
                     Servizio al tavolo, dehor estivo e asporto rapido a Caorso (PC).

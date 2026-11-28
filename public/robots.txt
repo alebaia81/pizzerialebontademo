@@ -1,4 +1,4 @@
-# robots.txt - Bar Pizzeria Trattoria Le Bontà (Caorso, PC)
+# robots.txt - Bar Pizzeria Le Bontà (Caorso, PC)
 # Configurato per deploy su GitHub Pages (/pizzerialebontademo/)
 
 User-agent: *

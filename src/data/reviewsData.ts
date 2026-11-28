@@ -10,15 +10,6 @@ export interface ReviewItem {
 
 export const VERIFIED_REVIEWS: ReviewItem[] = [
   {
-    id: 'review-donatella',
-    author: 'Donatella',
-    rating: 5,
-    text: 'La pizza è semplice ma perfettamente cotta e digeribile. La scelta del menù è limitata ma i piatti della tradizione sono una bontà. Consiglio il cinghiale con polenta e la trippa. Prezzi onesti e servizio gentile.',
-    highlightTag: 'Pizza digeribile & Piatti della tradizione',
-    source: 'Recensione verificata Google Maps',
-    verified: true,
-  },
-  {
     id: 'review-carla',
     author: 'Carla Sforza Visconti',
     rating: 5,
@@ -36,6 +27,15 @@ export const VERIFIED_REVIEWS: ReviewItem[] = [
     source: 'Recensione verificata Google Maps',
     verified: true,
   },
+  {
+    id: 'review-ospite-pizzeria',
+    author: 'Ospite Verificato Google',
+    rating: 5,
+    text: 'La pizza è perfettamente cotta nel forno a legna e leggerissima da digerire. Ottima la possibilità di scegliere gli impasti speciali senza sovrapprezzo e la Pizza al Metro per le serate in compagnia. Prezzi onesti e servizio gentile.',
+    highlightTag: 'Pizza digeribile & Impasti speciali',
+    source: 'Recensione verificata Google Maps',
+    verified: true,
+  },
 ];
 
 export interface ServiceHighlight {
@@ -49,19 +49,19 @@ export interface ServiceHighlight {
 export const SERVICE_HIGHLIGHTS: ServiceHighlight[] = [
   {
     id: 'forno-a-legna',
-    title: 'Forno a Legna Tradizionale',
+    title: 'Forno a Legna',
     description:
       'Pizza sottile, croccante e ben farcita, cotta su pietra nel forno a legna. Disponibili senza sovrapprezzo anche gli impasti Integrale, Senza Lattosio e Senza Lievito.',
     iconName: 'flame',
     badgeText: 'Alta digeribilità',
   },
   {
-    id: 'cucina-trattoria',
-    title: 'Cucina da Trattoria Piacentina',
+    id: 'rosticceria-e-calzoni',
+    title: 'Calzoni & Rosticceria',
     description:
-      'Piatti caldi della tradizione locale preparati come una volta a pranzo e cena: cinghiale con polenta, trippa alla piacentina e specialità caserecce del giorno.',
+      'Oltre alle 54 pizze classiche, farcite e di mare, sforniamo calzoni filanti e sfizi di rosticceria dorati e croccanti (calamari fritti, olive ascolane, mozzarelline e patatine).',
     iconName: 'utensils',
-    badgeText: 'Pranzo & Cena',
+    badgeText: '66 Voci a Listino',
   },
   {
     id: 'accessibilita-totale',
@@ -75,7 +75,7 @@ export const SERVICE_HIGHLIGHTS: ServiceHighlight[] = [
     id: 'pet-friendly',
     title: 'Locale Pet Friendly',
     description:
-      'Gli amici a quattro zampe sono sempre i benvenuti! Puoi pranzare o cenare in tranquillità insieme al tuo cane sia in sala sia nei posti all’aperto.',
+      'Gli amici a quattro zampe sono sempre i benvenuti! Puoi gustare la tua pizza in tranquillità insieme al tuo cane sia in sala sia nei posti all’aperto.',
     iconName: 'dog',
     badgeText: 'Cani ammessi',
   },

@@ -2,7 +2,7 @@
   "name": "lebonta-caorso",
   "private": true,
   "version": "1.0.0",
-  "description": "Sito web ufficiale Bar Pizzeria Trattoria Le Bontà - Caorso (PC). Pizza cotta a forno a legna e cucina tradizionale piacentina.",
+  "description": "Sito web ufficiale Bar Pizzeria Le Bontà - Caorso (PC). Pizza sottile cotta a forno a legna, Pizza al Metro, calzoni e rosticceria.",
   "type": "module",
   "scripts": {
     "dev": "vite",

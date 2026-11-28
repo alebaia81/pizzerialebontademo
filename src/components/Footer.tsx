@@ -29,7 +29,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
               <div className="w-12 h-12 rounded-full bg-brand-cream border-2 border-brand-crust overflow-hidden flex items-center justify-center shrink-0">
                 <img
                   src={`${import.meta.env.BASE_URL}images/logo-lebonta.avif`}
-                  alt="Logo Bar Pizzeria Trattoria Le Bontà"
+                  alt="Logo Bar Pizzeria Le Bontà"
                   width={48}
                   height={48}
                   loading="lazy"
@@ -38,7 +38,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
               </div>
               <div>
                 <p className="text-[11px] uppercase tracking-widest text-brand-crust-light/80 font-semibold">
-                  Bar • Pizzeria • Trattoria
+                  Bar • Pizzeria • Forno a Legna
                 </p>
                 <p className="font-serif font-bold text-2xl sm:text-3xl text-white leading-none">
                   {BUSINESS_INFO.name}
@@ -47,9 +47,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
             </div>
 
             <p className="text-sm text-brand-cream/85 leading-relaxed max-w-md">
-              Pizza sottile cotta nel forno a legna (anche con impasto integrale, senza lattosio e
-              senza lievito senza sovrapprezzo), Pizza al Metro e piatti caldi della tradizione
-              piacentina nel cuore di Caorso (PC).
+              Pizza sottile e croccante cotta nel forno a legna (anche con impasto integrale, senza
+              lattosio e senza lievito senza sovrapprezzo), Pizza al Metro, calzoni farciti e
+              rosticceria nel cuore di Caorso (PC).
             </p>
 
             <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-olive/40 border border-brand-olive text-xs text-brand-cream">
@@ -64,17 +64,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
             <ul className="space-y-2 text-sm text-brand-cream/85">
               <li>
                 <a href="#chi-siamo" className="hover:text-white transition-colors">
-                  La Cucina &amp; Il Forno a Legna
+                  Il Forno a Legna &amp; Impasti Speciali
                 </a>
               </li>
               <li>
                 <a href="#menu" className="hover:text-white transition-colors">
-                  Menù Pizzeria &amp; Rosticceria (66 Voci)
+                  Menù Pizze, Calzoni &amp; Rosticceria (66 Voci)
                 </a>
               </li>
               <li>
                 <a href="#menu" className="hover:text-white transition-colors">
-                  Piatti della Trattoria Piacentina
+                  Pizza al Metro &amp; Tessera Fedeltà
                 </a>
               </li>
               <li>

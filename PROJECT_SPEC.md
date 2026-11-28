@@ -1,7 +1,7 @@
-# PROJECT SPECIFICATION — Pizzeria Trattoria "Le Bontà" (Caorso, PC)
+# PROJECT SPECIFICATION — Pizzeria "Le Bontà" (Caorso, PC)
 
 ## 1. Obiettivo e Contesto
-Sito web vetrina responsive, ad alte prestazioni e local-SEO oriented per **Bar Pizzeria Trattoria Le Bontà** a Caorso (PC).
+Sito web vetrina responsive, ad alte prestazioni e local-SEO oriented per **Bar Pizzeria Le Bontà** a Caorso (PC).
 - **Scopo attuale:** Bozza dimostrativa (pre-vendita) da ospitare su GitHub Pages.
 - **Target:** Famiglie, gruppi e lavoratori della Bassa Piacentina (Caorso, Monticelli d'Ongina, Castelvetro Piacentino, Cortemaggiore, Piacenza Est).
 - **Call to Action principale:** Apertura diretta chat WhatsApp con messaggio precompilato per prenotazione tavolo o asporto (nessun carrello e-commerce, nessun form complesso, nessuna integrazione Supabase).
@@ -9,12 +9,12 @@ Sito web vetrina responsive, ad alte prestazioni e local-SEO oriented per **Bar 
 ## 2. Stack Tecnico & Vincoli Architetturali
 - **Framework:** React 19 + Vite + TypeScript + Tailwind CSS.
 - **Routing:** Single Page Application (SPA) con navigazione fluida ad ancore (`#chi-siamo`, `#menu`, `#recensioni`, `#dove-siamo`).
-- **Deploy Target (Fase Demo):** GitHub Pages. Configurare `vite.config.ts` con `base: '/lebonta-caorso/'` (aggiornare al nome effettivo della repository).
-- **Asset & Performance:** Tutte le immagini (logo, foto locale, foto piatti) devono essere servite esclusivamente in formato `.avif` ottimizzato (con fallback sicuro e dimensioni esplicite `width`/`height` per evitare Cumulative Layout Shift).
+- **Deploy Target (Fase Demo):** GitHub Pages. Configurare `vite.config.ts` con `base: '/pizzerialebontademo/'`.
+- **Asset & Performance:** Tutte le immagini (logo, foto locale, foto forno a legna) devono essere servite esclusivamente in formato `.avif` ottimizzato (con fallback sicuro e dimensioni esplicite `width`/`height` per evitare Cumulative Layout Shift).
 - **Zero dipendenze SaaS:** Nessun servizio esterno a pagamento (no Iubenda, no widget recensioni di terze parti).
 
 ## 3. Identità Visiva & Design System
-Palette estratta dal logo ufficiale ("Pizzeria Trattoria Le Bontà"):
+Palette estratta dal logo ufficiale ("Pizzeria Le Bontà"):
 - **Background primario:** Bianco caldo / Panna pergamena (`#FAF8F5` e `#FFFFFF`).
 - **Colore Primario (Brand & Titoli):** Verde Oliva Scuro (`#4A5335`).
 - **Colore Secondario (Accenti & Bordi):** Marrone Crosta / Legno Forno (`#8C6239`).
@@ -27,25 +27,26 @@ Palette estratta dal logo ufficiale ("Pizzeria Trattoria Le Bontà"):
 ## 4. Struttura delle Sezioni (One-Page Layout)
 1. **Header Sticky & Navbar:**
    - Logo "Le Bontà" a sinistra.
-   - Link rapidi: *La Cucina*, *Menù*, *Recensioni*, *Orari e Dove Siamo*.
+   - Link rapidi: *Il Forno a Legna*, *Menù Pizze*, *Recensioni*, *Orari e Dove Siamo*.
    - Bottone CTA primario: **"Prenota su WhatsApp"** (`https://wa.me/393483842953?text=...`).
 2. **Hero Section:**
-   - Headline emozionale: *"Pizza sottile cotta a forno a legna e piatti della tradizione piacentina."*
-   - Sottotitolo con focus su Caorso, ambiente familiare e forno a legna.
+   - Headline emozionale: *"Pizza sottile e croccante cotta a forno a legna, impasti speciali e Pizza al Metro."*
+   - Sottotitolo con focus su Caorso, ambiente familiare, forno a legna, calzoni e rosticceria.
    - Doppio bottone: CTA WhatsApp (primario) + "Sfoglia il Menù" (secondario).
-   - Badge rapidi: *Forno a Legna*, *Cucina Tradizionale*, *Posti all'Aperto*, *Pet Friendly*.
+   - Badge rapidi: *Forno a Legna*, *Impasti Speciali*, *Posti all'Aperto*, *Pet Friendly*.
 3. **Chi Siamo & Punti di Forza (Cosa Aspettarsi):**
-   - **Pizze & Cucina:** Pizza sottile, croccante e ben farcita cotta nel forno a legna, affiancata da grandi classici da trattoria (es. cinghiale con polenta, trippa, piatti della tradizione).
-   - **Atmosfera & Servizi:** Ambiente raccolto e tranquillo ideale per famiglie e gruppi, consumo sul posto, servizio d'asporto e dehor/posti all'aperto.
+   - **Forno a Legna & Impasti Speciali:** Pizza sottile, croccante e ben farcita cotta nel forno a legna, disponibile senza sovrapprezzo anche con impasto Integrale, Senza Lattosio e Senza Lievito.
+   - **Pizza al Metro, Calzoni & Rosticceria:** Formato Pizza al Metro ideale da condividere, calzoni farciti al forno e sfizi di rosticceria dorati e croccanti.
+   - **Atmosfera & Servizi:** Ambiente raccolto e tranquillo ideale per famiglie e gruppi, consumo sul posto, servizio d'asporto con tessera fedeltà e dehor/posti all'aperto.
    - **Accessibilità & Comfort:** Ingresso, parcheggio e servizi igienici completamente accessibili in sedia a rotelle. Cani ammessi.
    - **Affluenza (Consiglio smart per i clienti):** Tranquillo nei giorni feriali e a pranzo; più vivace la domenica sera (consigliata prenotazione).
 4. **Menù Digitale Interattivo:**
    - Dati caricati da `src/data/menuData.ts` (generato da `MENU_DATA.md`).
-   - Filtri rapidi per categoria (*Pizze Classiche*, *Pizze Speciali*, *Dalla Trattoria*, *Bevande & Dolci*) + barra di ricerca istantanea per ingrediente o nome.
-   - Indicazione chiara degli allergeni principali e possibilità di aggiunte/impasti.
+   - Filtri rapidi per categoria (*Pizze Classiche*, *Pizze Farcite*, *Sapore di Mare*, *Calzoni*, *Rosticceria*) + barra di ricerca istantanea per ingrediente o nome.
+   - Indicazione chiara degli allergeni principali e possibilità di impasti speciali e Pizza al Metro.
    - Banner inferiore al menù con CTA rapida per ordinare l'asporto via WhatsApp.
 5. **Carosello Recensioni Reali:**
-   - Slider accessibile (controllabile anche da tastiera e swipe) con le migliori recensioni verificate Google (stelline 5/5, nome autore, testo estratto).
+   - Slider accessibile (controllabile anche da tastiera e swipe) con le migliori recensioni verificate Google (stelline 5/5, nome autore, testo estratto focalizzato su pizza, croccantezza, digeribilità e accoglienza).
    - Link discreto alla scheda Google per leggere tutte le recensioni.
 6. **Orari, Contatti & Mappa:**
    - Indirizzo: **Via Roma 10/B, 29012 Caorso (PC)**.
@@ -58,8 +59,8 @@ Palette estratta dal logo ufficiale ("Pizzeria Trattoria Le Bontà"):
    - Link a modali interne per **Privacy & Cookie Policy** (nessun cookie di profilazione attivo) e **Nota di Trasparenza EU AI Act**.
 
 ## 5. SEO Locale, Accessibilità (WCAG 2.2) & Compliance
-- **Dati Strutturati (JSON-LD):** Iniettare nello `<head>` lo schema `Restaurant` completo (`name`, `image`, `address`, `geo`, `telephone`, `openingHoursSpecification` per tutti i 7 giorni, `servesCuisine: ["Pizza", "Cucina Italiana", "Cucina Piacentina"]`, `acceptsReservations: "True"`, `amenityFeature` per accessibilità sedia a rotelle e cani ammessi).
-- **Meta Tag & OpenGraph:** Title e Description ottimizzati per *"Pizzeria Trattoria Caorso | Forno a legna e cucina tradizionale - Le Bontà"*.
+- **Dati Strutturati (JSON-LD):** Iniettare nello `<head>` lo schema `["FoodEstablishment", "LocalBusiness"]` completo (`name`, `image`, `address`, `geo`, `telephone`, `openingHoursSpecification` per tutti i 7 giorni, `servesCuisine: ["Pizza", "Pizzeria", "Rosticceria"]`, `acceptsReservations: "True"`, `amenityFeature` per accessibilità sedia a rotelle, posti all'aperto e cani ammessi).
+- **Meta Tag & OpenGraph:** Title e Description ottimizzati per *"Pizzeria Le Bontà | Caorso (PC) - Pizza a Forno a Legna, Pizza al Metro e Rosticceria"*.
 - **Accessibilità WCAG 2.2 AA:**
   - Contrasto colori verificato (minimo 4.5:1 su tutti i testi).
   - Navigazione completa da tastiera (`focus-visible` ben visibile), `aria-label` su tutti i bottoni icona, controlli carosello e filtri menu.

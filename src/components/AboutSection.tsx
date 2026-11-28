@@ -9,6 +9,7 @@ import {
   Info,
   CheckCircle2,
   MessageCircle,
+  Ruler,
 } from 'lucide-react';
 import { SERVICE_HIGHLIGHTS, ServiceHighlight } from '../data/reviewsData';
 import { BUSINESS_INFO } from '../data/menuData';
@@ -43,31 +44,31 @@ export const AboutSection: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center space-y-3 mb-12 sm:mb-16">
           <span className="inline-block px-3.5 py-1 rounded-full bg-brand-olive-light text-brand-olive text-xs font-bold uppercase tracking-widest">
-            Chi Siamo &amp; Cosa Aspettarsi
+            La Nostra Pizzeria &amp; Cosa Aspettarsi
           </span>
           <h2
             id="about-heading"
             className="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-brand-olive tracking-tight"
           >
-            La semplicità delle cose fatte bene, tra forno a legna e cucina casereccia
+            La passione per la pizza sottile e croccante cotta nel forno a legna
           </h2>
           <p className="text-base sm:text-lg text-brand-charcoal/85 leading-relaxed">
-            Da <strong>Bar Pizzeria Trattoria Le Bontà</strong> a Caorso trovi l’ospitalità sincera
-            di una gestione cordiale, prezzi onesti e due anime che convivono ogni giorno a pranzo e
-            a cena.
+            Da <strong>Bar Pizzeria Le Bontà</strong> a Caorso trovi l’ospitalità sincera di una
+            gestione cordiale, prezzi onesti e un listino completo di pizze classiche, farcite,
+            Pizza al Metro, calzoni e sfizi di rosticceria a pranzo e a cena.
           </p>
         </div>
 
-        {/* Two Visual Feature Cards: Forno a Legna & Trattoria */}
+        {/* Two Visual Feature Cards: Forno a Legna & Pizza al Metro / Rosticceria */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-14">
-          {/* Card 1: Pizzeria Forno a Legna */}
+          {/* Card 1: Pizzeria Forno a Legna & Impasti Speciali */}
           <article className="rounded-3xl bg-brand-surface border border-brand-crust/25 shadow-warm overflow-hidden flex flex-col">
             <div className="relative h-56 sm:h-64 bg-brand-olive overflow-hidden">
               <picture className="w-full h-full block">
                 <source srcSet={`${baseUrl}images/forno-locale.avif`} type="image/avif" />
                 <img
                   src={`${baseUrl}images/forno-locale.avif`}
-                  alt="Forno a legna tradizionale acceso presso Pizzeria Le Bontà Caorso"
+                  alt="Forno a legna acceso presso Bar Pizzeria Le Bontà Caorso"
                   width={640}
                   height={420}
                   loading="lazy"
@@ -77,7 +78,7 @@ export const AboutSection: React.FC = () => {
               <div className="absolute top-4 left-4">
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-tomato text-white text-xs font-bold shadow-sm">
                   <Flame className="w-3.5 h-3.5" aria-hidden="true" />
-                  La Nostra Pizzeria
+                  Forno a Legna &amp; Impasti
                 </span>
               </div>
             </div>
@@ -107,26 +108,26 @@ export const AboutSection: React.FC = () => {
 
               <div className="pt-3 border-t border-brand-crust/15 flex items-center justify-between text-xs sm:text-sm">
                 <span className="font-medium text-brand-muted">
-                  Anche in formato <strong>Pizza al Metro</strong> per gruppi e famiglie
+                  54 pizze tra Classiche, Farcite e Sapore di Mare
                 </span>
                 <a
                   href="#menu"
                   className="font-bold text-brand-olive hover:text-brand-tomato transition-colors"
                 >
-                  Vedi le 54 pizze →
+                  Scopri tutte le pizze →
                 </a>
               </div>
             </div>
           </article>
 
-          {/* Card 2: Trattoria Piacentina */}
+          {/* Card 2: Pizza al Metro, Calzoni & Rosticceria */}
           <article className="rounded-3xl bg-brand-surface border border-brand-crust/25 shadow-warm overflow-hidden flex flex-col">
             <div className="relative h-56 sm:h-64 bg-brand-cream overflow-hidden flex items-center justify-center p-6 border-b border-brand-crust/15">
               <picture className="w-44 h-44 sm:w-48 sm:h-48 block">
                 <source srcSet={`${baseUrl}images/logo-lebonta.avif`} type="image/avif" />
                 <img
                   src={`${baseUrl}images/logo-lebonta.avif`}
-                  alt="Emblema ufficiale Bar Pizzeria Trattoria Le Bontà Caorso - Piatti della tradizione piacentina"
+                  alt="Logo ufficiale Bar Pizzeria Le Bontà Caorso - Pizza al Metro, Calzoni e Rosticceria"
                   width={320}
                   height={320}
                   loading="lazy"
@@ -135,8 +136,8 @@ export const AboutSection: React.FC = () => {
               </picture>
               <div className="absolute top-4 left-4">
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-olive text-white text-xs font-bold shadow-sm">
-                  <Utensils className="w-3.5 h-3.5" aria-hidden="true" />
-                  La Nostra Trattoria
+                  <Ruler className="w-3.5 h-3.5" aria-hidden="true" />
+                  Pizza al Metro &amp; Sfizi
                 </span>
               </div>
             </div>
@@ -144,25 +145,25 @@ export const AboutSection: React.FC = () => {
             <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
               <div className="space-y-3">
                 <h3 className="font-serif font-bold text-2xl sm:text-3xl text-brand-olive">
-                  I sapori autentici della tradizione piacentina
+                  Pizza al Metro, Calzoni filanti e Rosticceria croccante
                 </h3>
                 <p className="text-brand-charcoal/90 text-sm sm:text-base leading-relaxed">
-                  Una cucina casereccia curata e genuina: scegliamo di proporre pochi piatti del
-                  giorno preparati a regola d’arte, proprio come a casa. Tra le specialità più amate
-                  dai nostri clienti:
+                  Per le cene in famiglia o tra amici proponiamo la nostra{' '}
+                  <strong>Pizza al Metro</strong> (Margherita € 14,00 • Farcita € 18,00), i calzoni
+                  al forno e tanti fritti sfiziosi di rosticceria per iniziare al meglio:
                 </p>
                 <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
                   {[
-                    'Cinghiale con Polenta',
-                    'Trippa Casereccia',
-                    'Piatti Caldi del Giorno',
-                  ].map((dish) => (
+                    'Pizza al Metro',
+                    'Calzoni al Forno',
+                    'Fritti & Rosticceria',
+                  ].map((item) => (
                     <li
-                      key={dish}
+                      key={item}
                       className="flex items-center gap-2 px-3 py-2 rounded-xl bg-brand-crust-light text-brand-charcoal font-semibold text-xs sm:text-sm"
                     >
                       <CheckCircle2 className="w-4 h-4 text-brand-olive shrink-0" aria-hidden="true" />
-                      <span>{dish}</span>
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
@@ -170,15 +171,15 @@ export const AboutSection: React.FC = () => {
 
               <div className="pt-3 border-t border-brand-crust/15 flex items-center justify-between text-xs sm:text-sm">
                 <span className="font-medium text-brand-muted">
-                  Disponibili a pranzo (11:30–14:00) e cena (17:30–23:00)
+                  Aperti a pranzo (11:30–14:00) e cena (17:30–23:00)
                 </span>
                 <a
-                  href={BUSINESS_INFO.whatsappLinks.trattoriaToday}
+                  href={BUSINESS_INFO.whatsappLinks.pizzaAlMetro}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-bold text-brand-tomato hover:text-brand-tomato-dark transition-colors"
                 >
-                  Chiedi i piatti di oggi →
+                  Prenota Pizza al Metro →
                 </a>
               </div>
             </div>
@@ -224,15 +225,16 @@ export const AboutSection: React.FC = () => {
                   Consiglio Smart per i Clienti
                 </span>
                 <h3 className="font-serif font-bold text-xl sm:text-2xl text-white">
-                  Quando visitarci &amp; Affluenza del locale
+                  Quando visitarci &amp; Affluenza della pizzeria
                 </h3>
               </div>
               <p className="text-sm sm:text-base text-brand-cream/90 leading-relaxed">
                 L’ambiente è <strong>raccolto, tranquillo e rilassato nei giorni feriali e a pranzo</strong>{' '}
-                (ideale anche per chi lavora tra Caorso, Monticelli d’Ongina, Castelvetro Piacentino,
-                Cortemaggiore e Piacenza Est). Diventa invece <strong>più vivace nel fine settimana e la domenica sera</strong>:
-                per assicurarti il tuo tavolo o prenotare l’asporto all’orario desiderato, ti
-                consigliamo un messaggio veloce su WhatsApp!
+                (ideale anche per una pausa pizza veloce tra Caorso, Monticelli d’Ongina, Castelvetro
+                Piacentino, Cortemaggiore e Piacenza Est). Diventa invece{' '}
+                <strong>più vivace nel fine settimana e la domenica sera</strong>: per assicurarti
+                il tuo tavolo o prenotare l’asporto all’orario desiderato, ti consigliamo un
+                messaggio veloce su WhatsApp!
               </p>
             </div>
           </div>

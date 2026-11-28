@@ -5,10 +5,8 @@ import {
   Flame,
   Award,
   Ruler,
-  Utensils,
   MessageCircle,
   ShieldAlert,
-  Sparkles,
   Leaf,
 } from 'lucide-react';
 import {
@@ -32,10 +30,6 @@ export const MenuSection: React.FC = () => {
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredItems = useMemo(() => {
-    if (selectedCategory === 'trattoria') {
-      return [];
-    }
-
     return MENU_ITEMS.filter((item) => {
       const matchesCategory =
         selectedCategory === 'tutte' || item.category === selectedCategory;
@@ -71,13 +65,13 @@ export const MenuSection: React.FC = () => {
         {/* Section Heading */}
         <div className="max-w-3xl mx-auto text-center space-y-3 mb-10 sm:mb-12">
           <span className="inline-block px-3.5 py-1 rounded-full bg-brand-olive-light text-brand-olive text-xs font-bold uppercase tracking-widest">
-            Listino Ufficiale Pizzeria &amp; Trattoria
+            Listino Ufficiale Pizzeria &amp; Rosticceria
           </span>
           <h2
             id="menu-heading"
             className="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-brand-olive tracking-tight"
           >
-            Il Nostro Menù Digitale
+            Il Nostro Menù Pizze, Calzoni e Fritti
           </h2>
           <p className="text-base sm:text-lg text-brand-charcoal/85">
             Tutte le nostre pizze sono cotte nel <strong>forno a legna</strong>. Cerca per nome o
@@ -328,37 +322,35 @@ export const MenuSection: React.FC = () => {
           </div>
 
           {/* Dietary / Characteristic Sub-filters */}
-          {selectedCategory !== 'trattoria' && (
-            <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-brand-crust/15">
-              <span className="text-xs font-semibold text-brand-muted mr-1">Filtri rapidi:</span>
-              {(
-                [
-                  { id: 'all', label: 'Tutte le caratteristiche' },
-                  { id: 'Specialità', label: '★ Specialità della Casa' },
-                  { id: 'Vegetariana', label: '🌿 Vegetariane' },
-                  { id: 'Piccante', label: '🌶️ Piccanti' },
-                  { id: 'Pizza Bianca', label: '🧀 Pizze Bianche' },
-                ] as const
-              ).map((pill) => {
-                const active = badgeFilter === pill.id;
-                return (
-                  <button
-                    key={pill.id}
-                    type="button"
-                    onClick={() => setBadgeFilter(pill.id)}
-                    aria-pressed={active}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                      active
-                        ? 'bg-brand-crust text-white'
-                        : 'bg-brand-surface text-brand-charcoal border border-brand-crust/20 hover:bg-brand-crust-light'
-                    }`}
-                  >
-                    {pill.label}
-                  </button>
-                );
-              })}
-            </div>
-          )}
+          <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-brand-crust/15">
+            <span className="text-xs font-semibold text-brand-muted mr-1">Filtri rapidi:</span>
+            {(
+              [
+                { id: 'all', label: 'Tutte le caratteristiche' },
+                { id: 'Specialità', label: '★ Specialità della Casa' },
+                { id: 'Vegetariana', label: '🌿 Vegetariane' },
+                { id: 'Piccante', label: '🌶️ Piccanti' },
+                { id: 'Pizza Bianca', label: '🧀 Pizze Bianche' },
+              ] as const
+            ).map((pill) => {
+              const active = badgeFilter === pill.id;
+              return (
+                <button
+                  key={pill.id}
+                  type="button"
+                  onClick={() => setBadgeFilter(pill.id)}
+                  aria-pressed={active}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                    active
+                      ? 'bg-brand-crust text-white'
+                      : 'bg-brand-surface text-brand-charcoal border border-brand-crust/20 hover:bg-brand-crust-light'
+                  }`}
+                >
+                  {pill.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Live Status Count for Accessibility */}
@@ -367,27 +359,21 @@ export const MenuSection: React.FC = () => {
           className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 px-1"
         >
           <p className="text-sm font-medium text-brand-muted">
-            {selectedCategory === 'trattoria' ? (
-              <span>Visualizzazione specialità giornaliere dalla nostra Trattoria.</span>
-            ) : (
+            Trovate <strong className="text-brand-olive">{filteredItems.length}</strong> voci nel
+            listino
+            {selectedCategory !== 'tutte' && (
               <>
-                Trovate <strong className="text-brand-olive">{filteredItems.length}</strong> voci
-                nel listino
-                {selectedCategory !== 'tutte' && (
-                  <>
-                    {' '}
-                    nella categoria{' '}
-                    <strong className="text-brand-charcoal">
-                      {MENU_CATEGORIES.find((c) => c.id === selectedCategory)?.label}
-                    </strong>
-                  </>
-                )}
-                {searchQuery && (
-                  <>
-                    {' '}
-                    per la ricerca <strong className="text-brand-tomato">“{searchQuery}”</strong>
-                  </>
-                )}
+                {' '}
+                nella categoria{' '}
+                <strong className="text-brand-charcoal">
+                  {MENU_CATEGORIES.find((c) => c.id === selectedCategory)?.label}
+                </strong>
+              </>
+            )}
+            {searchQuery && (
+              <>
+                {' '}
+                per la ricerca <strong className="text-brand-tomato">“{searchQuery}”</strong>
               </>
             )}
           </p>
@@ -410,188 +396,128 @@ export const MenuSection: React.FC = () => {
         {/* ============================================================
             MENU ITEMS GRID
            ============================================================ */}
-        {selectedCategory !== 'trattoria' && (
-          <>
-            {filteredItems.length === 0 ? (
-              <div className="rounded-3xl bg-brand-cream border border-brand-crust/25 p-10 text-center max-w-xl mx-auto my-6 space-y-4">
-                <p className="font-serif font-bold text-2xl text-brand-olive">
-                  Nessuna voce trovata con questi filtri
-                </p>
-                <p className="text-sm text-brand-muted">
-                  Prova a cercare un altro ingrediente (es. <em>mozzarella di bufala</em>,{' '}
-                  <em>porcini</em>, <em>salsiccia</em>) oppure azzera i filtri attivi.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedCategory('tutte');
-                    setSearchQuery('');
-                    setBadgeFilter('all');
-                  }}
-                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-brand-olive text-white font-semibold text-sm"
-                >
-                  Azzera filtri e mostra tutto
-                </button>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-12">
-                {filteredItems.map((item) => {
-                  const isHouseSpecialty = item.badges?.includes('Specialità');
-                  return (
-                    <article
-                      key={item.id}
-                      className={`rounded-2xl p-5 transition-all flex flex-col justify-between ${
-                        isHouseSpecialty
-                          ? 'bg-brand-olive-light/50 border-2 border-brand-olive shadow-warm'
-                          : 'bg-brand-cream/70 border border-brand-crust/20 hover:border-brand-crust/50 hover:bg-brand-cream shadow-sm'
-                      }`}
-                    >
-                      <div>
-                        {/* Top row: Category pill + badges */}
-                        <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-brand-crust-dark">
-                            {categoryLabelsMap[item.category]}
-                          </span>
-
-                          {item.badges && item.badges.length > 0 && (
-                            <div className="flex flex-wrap items-center gap-1">
-                              {item.badges.map((badge) => (
-                                <span
-                                  key={badge}
-                                  className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${
-                                    badge === 'Specialità'
-                                      ? 'bg-brand-olive text-white'
-                                      : badge === 'Piccante'
-                                      ? 'bg-brand-tomato text-white'
-                                      : badge === 'Vegetariana'
-                                      ? 'bg-brand-olive-light text-brand-olive border border-brand-olive/30'
-                                      : 'bg-brand-crust-light text-brand-crust-dark border border-brand-crust/30'
-                                  }`}
-                                >
-                                  {badge}
-                                </span>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-
-                        {/* Item Name & Price */}
-                        <div className="flex items-baseline justify-between gap-3 mb-2">
-                          <h3 className="font-serif font-bold text-xl sm:text-2xl text-brand-charcoal leading-snug">
-                            {item.name}
-                          </h3>
-                          <span className="font-serif font-bold text-xl sm:text-2xl text-brand-olive shrink-0">
-                            {item.priceFormatted}
-                          </span>
-                        </div>
-
-                        {/* Ingredients */}
-                        <p className="text-xs sm:text-sm text-brand-charcoal/85 italic leading-relaxed">
-                          {item.ingredients.join(', ')}
-                        </p>
-
-                        {item.description && (
-                          <p className="text-xs font-medium text-brand-olive mt-1.5">
-                            {item.description}
-                          </p>
-                        )}
-                      </div>
-
-                      {/* Bottom row: Allergens & Quick WhatsApp order */}
-                      <div className="mt-4 pt-3 border-t border-brand-crust/15 flex items-center justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-1" aria-label="Allergeni presenti">
-                          {item.allergens.length > 0 ? (
-                            item.allergens.map((algId) => {
-                              const alg = ALLERGENS_MAP[algId];
-                              return (
-                                <span
-                                  key={algId}
-                                  title={`${alg.label}: ${alg.description}`}
-                                  className="px-1.5 py-0.5 rounded bg-brand-surface border border-brand-crust/25 text-[10px] font-bold text-brand-muted"
-                                >
-                                  {alg.shortCode}
-                                </span>
-                              );
-                            })
-                          ) : (
-                            <span className="text-[11px] text-brand-muted">Senza glutine/lattosio nativo</span>
-                          )}
-                        </div>
-
-                        <a
-                          href={buildItemWhatsAppLink(item.name)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-bold text-brand-olive hover:text-brand-tomato transition-colors"
-                          aria-label={`Ordina ${item.name} da asporto su WhatsApp`}
-                        >
-                          <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Ordina</span>
-                        </a>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            )}
-          </>
-        )}
-
-        {/* ============================================================
-            CATEGORIA F: DALLA NOSTRA TRATTORIA (PRANZO E CENA)
-           ============================================================ */}
-        <div className="rounded-3xl bg-gradient-to-br from-brand-olive to-brand-olive-dark text-brand-cream p-6 sm:p-10 shadow-warm-lg mb-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-cream/15 text-brand-cream text-xs font-bold uppercase tracking-wider">
-                <Utensils className="w-3.5 h-3.5 text-brand-tomato-light" aria-hidden="true" />
-                <span>Cucina Casereccia • Pranzo e Cena</span>
-              </div>
-
-              <h3 className="font-serif font-bold text-3xl sm:text-4xl text-white">
-                {PROMOTIONS.trattoriaBox.title}
-              </h3>
-
-              <p className="text-base sm:text-lg text-brand-cream/95 leading-relaxed">
-                {PROMOTIONS.trattoriaBox.description}
-              </p>
-
-              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <a
-                  href={BUSINESS_INFO.whatsappLinks.trattoriaToday}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-brand-tomato hover:bg-brand-tomato-dark text-white font-bold text-sm sm:text-base shadow-sm transition-colors"
-                >
-                  <MessageCircle className="w-5 h-5" aria-hidden="true" />
-                  <span>Chiedi i Piatti di Oggi su WhatsApp</span>
-                </a>
-
-                <a
-                  href={BUSINESS_INFO.contacts.landlineHref}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-brand-cream/10 hover:bg-brand-cream/20 border border-brand-cream/30 text-white font-semibold text-sm sm:text-base transition-colors"
-                >
-                  <span>Oppure chiama {BUSINESS_INFO.contacts.landlineDisplay}</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 grid grid-cols-1 gap-3">
-              {PROMOTIONS.trattoriaBox.highlights.map((dish) => (
-                <div
-                  key={dish.name}
-                  className="p-4 rounded-2xl bg-brand-surface/10 backdrop-blur-sm border border-brand-cream/20"
-                >
-                  <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-brand-tomato-light shrink-0" aria-hidden="true" />
-                    <h4 className="font-serif font-bold text-xl text-white">{dish.name}</h4>
-                  </div>
-                  <p className="text-xs sm:text-sm text-brand-cream/85 mt-1">{dish.note}</p>
-                </div>
-              ))}
-            </div>
+        {filteredItems.length === 0 ? (
+          <div className="rounded-3xl bg-brand-cream border border-brand-crust/25 p-10 text-center max-w-xl mx-auto my-6 space-y-4">
+            <p className="font-serif font-bold text-2xl text-brand-olive">
+              Nessuna voce trovata con questi filtri
+            </p>
+            <p className="text-sm text-brand-muted">
+              Prova a cercare un altro ingrediente (es. <em>mozzarella di bufala</em>,{' '}
+              <em>porcini</em>, <em>salsiccia</em>) oppure azzera i filtri attivi.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedCategory('tutte');
+                setSearchQuery('');
+                setBadgeFilter('all');
+              }}
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-brand-olive text-white font-semibold text-sm"
+            >
+              Azzera filtri e mostra tutto
+            </button>
           </div>
-        </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-12">
+            {filteredItems.map((item) => {
+              const isHouseSpecialty = item.badges?.includes('Specialità');
+              return (
+                <article
+                  key={item.id}
+                  className={`rounded-2xl p-5 transition-all flex flex-col justify-between ${
+                    isHouseSpecialty
+                      ? 'bg-brand-olive-light/50 border-2 border-brand-olive shadow-warm'
+                      : 'bg-brand-cream/70 border border-brand-crust/20 hover:border-brand-crust/50 hover:bg-brand-cream shadow-sm'
+                  }`}
+                >
+                  <div>
+                    {/* Top row: Category pill + badges */}
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-brand-crust-dark">
+                        {categoryLabelsMap[item.category]}
+                      </span>
+
+                      {item.badges && item.badges.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-1">
+                          {item.badges.map((badge) => (
+                            <span
+                              key={badge}
+                              className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${
+                                badge === 'Specialità'
+                                  ? 'bg-brand-olive text-white'
+                                  : badge === 'Piccante'
+                                  ? 'bg-brand-tomato text-white'
+                                  : badge === 'Vegetariana'
+                                  ? 'bg-brand-olive-light text-brand-olive border border-brand-olive/30'
+                                  : 'bg-brand-crust-light text-brand-crust-dark border border-brand-crust/30'
+                              }`}
+                            >
+                              {badge}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Item Name & Price */}
+                    <div className="flex items-baseline justify-between gap-3 mb-2">
+                      <h3 className="font-serif font-bold text-xl sm:text-2xl text-brand-charcoal leading-snug">
+                        {item.name}
+                      </h3>
+                      <span className="font-serif font-bold text-xl sm:text-2xl text-brand-olive shrink-0">
+                        {item.priceFormatted}
+                      </span>
+                    </div>
+
+                    {/* Ingredients */}
+                    <p className="text-xs sm:text-sm text-brand-charcoal/85 italic leading-relaxed">
+                      {item.ingredients.join(', ')}
+                    </p>
+
+                    {item.description && (
+                      <p className="text-xs font-medium text-brand-olive mt-1.5">
+                        {item.description}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Bottom row: Allergens & Quick WhatsApp order */}
+                  <div className="mt-4 pt-3 border-t border-brand-crust/15 flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1" aria-label="Allergeni presenti">
+                      {item.allergens.length > 0 ? (
+                        item.allergens.map((algId) => {
+                          const alg = ALLERGENS_MAP[algId];
+                          return (
+                            <span
+                              key={algId}
+                              title={`${alg.label}: ${alg.description}`}
+                              className="px-1.5 py-0.5 rounded bg-brand-surface border border-brand-crust/25 text-[10px] font-bold text-brand-muted"
+                            >
+                              {alg.shortCode}
+                            </span>
+                          );
+                        })
+                      ) : (
+                        <span className="text-[11px] text-brand-muted">Senza glutine/lattosio nativo</span>
+                      )}
+                    </div>
+
+                    <a
+                      href={buildItemWhatsAppLink(item.name)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-brand-olive hover:text-brand-tomato transition-colors"
+                      aria-label={`Ordina ${item.name} da asporto su WhatsApp`}
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Ordina</span>
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
 
         {/* Bottom Takeaway Quick CTA Banner */}
         <div className="rounded-2xl bg-brand-crust-light border border-brand-crust/30 p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">

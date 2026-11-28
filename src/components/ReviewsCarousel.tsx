@@ -65,8 +65,8 @@ export const ReviewsCarousel: React.FC = () => {
           </h2>
           <p className="text-base sm:text-lg text-brand-charcoal/85">
             Cosa apprezzano di più le famiglie, i lavoratori e gli amici che scelgono{' '}
-            <strong>Le Bontà</strong> a Caorso per una pizza cotta a legna o un piatto della
-            tradizione piacentina.
+            <strong>Pizzeria Le Bontà</strong> a Caorso per una pizza sottile e croccante cotta nel
+            forno a legna.
           </p>
         </div>
 

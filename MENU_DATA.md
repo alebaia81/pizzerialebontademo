@@ -1,7 +1,7 @@
-# LISTINO UFFICIALE E DATI MENÙ — Pizzeria Trattoria "Le Bontà" (Caorso)
+# LISTINO UFFICIALE E DATI MENÙ — Pizzeria "Le Bontà" (Caorso)
 
 ## 1. Informazioni Commerciali & Promozioni (dal Volantino Ufficiale)
-- **Orari aggiornati dal listino:** Aperti tutti i giorni anche i festivi — **11:30 – 14:00** e **17:30 – 23:00** (aggiornare anche `PROJECT_SPEC.md` e JSON-LD con questi orari esatti).
+- **Orari aggiornati dal listino:** Aperti tutti i giorni anche i festivi — **11:30 – 14:00** e **17:30 – 23:00** (sincronizzati in `PROJECT_SPEC.md` e JSON-LD).
 - **Impasti Speciali disponibili a prezzo di listino (nessun sovrapprezzo):**
   - Pizza Integrale
   - Pizza Senza Lattosio
@@ -90,8 +90,3 @@
 5. **Mozzarelline** — € 5,00
 6. **Olive Ascolane** — € 5,00
 7. **Nuggets** — € 5,00
-
-### Categoria F: Piatti della Trattoria (Nota Informativa)
-- Inserire una card/box dedicato sotto o accanto al listino pizzeria:
-  - **Titolo:** *Dalla Nostra Trattoria (Pranzo e Cena)*
-  - **Descrizione:** *Oltre alle pizze cotte nel forno a legna, ogni giorno proponiamo piatti caldi della tradizione piacentina e casereccia (come cinghiale con polenta, trippa e proposte del giorno). Chiedi i piatti disponibili oggi su WhatsApp!*[cite: 1, 4, 5]

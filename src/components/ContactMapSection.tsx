@@ -196,7 +196,7 @@ export const ContactMapSection: React.FC = () => {
               {/* Embedded Lazy Map */}
               <div className="relative flex-1 bg-brand-olive-light/40 min-h-[340px]">
                 <iframe
-                  title="Mappa stradale di Bar Pizzeria Trattoria Le Bontà in Via Roma 10/B, Caorso (PC)"
+                  title="Mappa stradale di Bar Pizzeria Le Bontà in Via Roma 10/B, Caorso (PC)"
                   src="https://www.google.com/maps?q=Via+Roma+10/B,+29012+Caorso+PC,+Italia&output=embed"
                   width="100%"
                   height="100%"

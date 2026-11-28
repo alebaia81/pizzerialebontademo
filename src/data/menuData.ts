@@ -4,8 +4,7 @@ export type MenuCategoryId =
   | 'farcite'
   | 'mare'
   | 'calzoni'
-  | 'rosticceria'
-  | 'trattoria';
+  | 'rosticceria';
 
 export type AllergenId =
   | 'glutine'
@@ -25,7 +24,7 @@ export interface AllergenInfo {
 export interface MenuItem {
   id: string;
   name: string;
-  category: Exclude<MenuCategoryId, 'tutte' | 'trattoria'>;
+  category: Exclude<MenuCategoryId, 'tutte'>;
   price: number;
   priceFormatted: string;
   ingredients: string[];
@@ -43,9 +42,9 @@ export interface MenuCategory {
 }
 
 export const BUSINESS_INFO = {
-  name: 'Bar Pizzeria Trattoria Le Bontà',
-  shortName: 'Le Bontà',
-  tagline: 'Pizza sottile cotta a forno a legna e piatti della tradizione piacentina.',
+  name: 'Bar Pizzeria Le Bontà',
+  shortName: 'Pizzeria Le Bontà',
+  tagline: 'Pizza sottile e croccante cotta a forno a legna, impasti speciali e Pizza al Metro.',
   address: {
     street: 'Via Roma 10/B',
     postalCode: '29012',
@@ -80,13 +79,11 @@ export const BUSINESS_INFO = {
       'https://wa.me/393483842953?text=Ciao%20Le%20Bont%C3%A0!%20Vorrei%20prenotare%20un%20tavolo%20per%20%5BNumero%5D%20persone%20il%20giorno%20%5BGiorno%5D%20alle%20ore%20%5BOra%5D.%20Grazie!',
     takeawayOrder:
       "https://wa.me/393483842953?text=Ciao%20Le%20Bont%C3%A0!%20Vorrei%20prenotare%20un%20ordine%20d'asporto%20per%20le%20ore%20%5BOra%5D%3A%20",
-    trattoriaToday:
-      'https://wa.me/393483842953?text=Ciao%20Le%20Bont%C3%A0!%20Vorrei%20sapere%20quali%20piatti%20della%20trattoria%20sono%20disponibili%20oggi.%20Grazie!',
     pizzaAlMetro:
       'https://wa.me/393483842953?text=Ciao%20Le%20Bont%C3%A0!%20Vorrei%20prenotare%20una%20Pizza%20al%20Metro%20per%20il%20giorno%20%5BGiorno%5D%20alle%20ore%20%5BOra%5D.%20Grazie!',
   },
   googleMapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Bar+Pizzeria+Trattoria+Le+Bonta+Via+Roma+10+B+29012+Caorso+PC',
+    'https://www.google.com/maps/search/?api=1&query=Bar+Pizzeria+Le+Bonta+Via+Roma+10+B+29012+Caorso+PC',
   legalPlaceholder: '[P.IVA E RAGIONE SOCIALE IN FASE DI INSERIMENTO - BOZZA DIMOSTRATIVA]',
 } as const;
 
@@ -140,25 +137,6 @@ export const PROMOTIONS = {
     highlight: 'Ogni 10 pizze... 1 Margherita in omaggio!',
     description:
       'Richiedi la tessera fedeltà in cassa quando ritiri il tuo ordine da asporto: completati i 10 timbri, la prossima Pizza Margherita te la offriamo noi.',
-  },
-  trattoriaBox: {
-    title: 'Dalla Nostra Trattoria (Pranzo e Cena)',
-    description:
-      'Oltre alle pizze cotte nel forno a legna, ogni giorno proponiamo piatti caldi della tradizione piacentina e casereccia (come cinghiale con polenta, trippa e proposte del giorno). Chiedi i piatti disponibili oggi su WhatsApp!',
-    highlights: [
-      {
-        name: 'Cinghiale con Polenta',
-        note: 'Specialità tradizionale a lenta cottura, molto consigliata dai nostri clienti.',
-      },
-      {
-        name: 'Trippa alla Piacentina',
-        note: 'Ricetta classica casereccia con fagioli e parmigiano.',
-      },
-      {
-        name: 'Proposte Calde del Giorno',
-        note: 'Primi, secondi e contorni freschi a pranzo e cena secondo stagionalità.',
-      },
-    ],
   },
 } as const;
 
@@ -234,15 +212,9 @@ export const MENU_CATEGORIES: MenuCategory[] = [
   },
   {
     id: 'rosticceria',
-    label: 'Rosticceria & Sfizi',
+    label: 'Rosticceria & Fritti',
     shortLabel: 'Rosticceria (7)',
-    description: 'Fritti dorati e sfiziosi per accompagnare la pizza o iniziare la cena.',
-  },
-  {
-    id: 'trattoria',
-    label: 'Dalla Trattoria',
-    shortLabel: 'Dalla Trattoria',
-    description: 'Piatti caldi giornalieri della tradizione piacentina e casereccia a pranzo e cena.',
+    description: 'Fritti dorati e sfiziosi per accompagnare la pizza o iniziare la serata.',
   },
 ];
 
@@ -758,7 +730,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 7.0,
     priceFormatted: '€ 7,00',
     ingredients: ['pomodoro', 'mozzarella', 'gorgonzola', 'salsiccia', 'pancetta'],
-    description: 'Omaggio ai sapori decisi della tradizione piacentina.',
+    description: 'Ricca farcitura con gorgonzola, salsiccia e pancetta.',
     allergens: ['glutine', 'lattosio'],
     badges: ['Specialità'],
   },
