@@ -243,7 +243,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenFullMenu }) =>
               <p className="text-sm sm:text-base text-brand-cream/90 leading-relaxed">
                 L’ambiente è <strong>raccolto, tranquillo e rilassato nei giorni feriali e a pranzo</strong>{' '}
                 (ideale anche per una pausa pizza veloce tra Caorso, Monticelli d’Ongina, Castelvetro
-                Piacentino, Cortemaggiore e Piacenza Est). Diventa invece{' '}
+                Piacentino e Cortemaggiore). Diventa invece{' '}
                 <strong>più vivace nel fine settimana e la domenica sera</strong>: per assicurarti
                 il tuo tavolo o prenotare l’asporto all’orario desiderato, ti consigliamo un
                 messaggio veloce su WhatsApp!

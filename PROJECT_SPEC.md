@@ -3,7 +3,7 @@
 ## 1. Obiettivo e Contesto
 Sito web vetrina responsive, ad alte prestazioni e local-SEO oriented per **Bar Pizzeria Le Bontà** a Caorso (PC).
 - **Scopo attuale:** Bozza dimostrativa (pre-vendita) da ospitare su GitHub Pages.
-- **Target:** Famiglie, gruppi e lavoratori della Bassa Piacentina (Caorso, Monticelli d'Ongina, Castelvetro Piacentino, Cortemaggiore, Piacenza Est).
+- **Target:** Famiglie, gruppi e lavoratori della Bassa Piacentina (Caorso, Monticelli d'Ongina, Castelvetro Piacentino, Cortemaggiore).
 - **Call to Action principale:** Apertura diretta chat WhatsApp con messaggio precompilato per prenotazione tavolo o asporto (nessun carrello e-commerce, nessun form complesso, nessuna integrazione Supabase).
 
 ## 2. Stack Tecnico & Vincoli Architetturali

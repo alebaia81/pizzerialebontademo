@@ -42,8 +42,8 @@ export const ContactMapSection: React.FC = () => {
           </h2>
           <p className="text-base sm:text-lg text-brand-charcoal/85">
             Siamo in <strong>Via Roma 10/B a Caorso (PC)</strong>, facilmente raggiungibili da tutta
-            la Bassa Piacentina (Monticelli d’Ongina, Castelvetro Piacentino, Cortemaggiore e
-            Piacenza Est) con comodo parcheggio accessibile.
+            la Bassa Piacentina (Monticelli d’Ongina, Castelvetro Piacentino e Cortemaggiore) con
+            comodo parcheggio accessibile.
           </p>
         </div>
 
@@ -213,8 +213,7 @@ export const ContactMapSection: React.FC = () => {
               <div className="p-4 bg-brand-surface border-t border-brand-crust/15 text-xs text-brand-muted flex flex-wrap items-center justify-between gap-2">
                 <span>
                   <strong className="text-brand-charcoal">A pochi minuti da:</strong> Monticelli
-                  d’Ongina • Castelvetro Piacentino • Cortemaggiore • San Pietro in Cerro • Piacenza
-                  Est
+                  d’Ongina • Castelvetro Piacentino • Cortemaggiore • San Pietro in Cerro
                 </span>
                 <span className="font-semibold text-brand-olive">Coordinate: 45.0488° N, 9.8736° E</span>
               </div>
